@@ -83,12 +83,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "200 Receitas de Natal" },
       { name: "description", content: "E-book com 200 receitas de Natal para a ceia perfeita." },
-      { name: "author", content: "Lovable" },
+      { name: "author", content: "Receitas de Natal" },
       { property: "og:title", content: "200 Receitas de Natal" },
       { property: "og:description", content: "E-book com 200 receitas de Natal." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
       {
@@ -108,7 +107,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="pt-BR">
       <head>
         <HeadContent />
       </head>
