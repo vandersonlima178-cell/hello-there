@@ -8,7 +8,6 @@ import {
   Paperclip,
   Mic,
   Camera,
-  Check,
   ChevronRight,
   ChevronLeft,
   Play,
