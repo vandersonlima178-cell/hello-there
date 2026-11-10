@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
   ArrowRight,
   ArrowLeft,
@@ -11,6 +11,10 @@ import {
   BookOpen,
   Check,
   ChevronDown,
+  Play,
+  Pause,
+  ChevronRight,
+  ChevronLeft,
   Gift,
   Heart,
   LockKeyhole,
@@ -186,6 +190,23 @@ function BarraStatusConversa({ clara, hora, bateria }: { clara: boolean; hora: s
 
 function Index() {
   const [faqAberta, setFaqAberta] = useState<number | null>(0);
+  const [conversaAtual, setConversaAtual] = useState(0);
+  const [carrosselPausado, setCarrosselPausado] = useState(false);
+  const [interagindoComCarrossel, setInteragindoComCarrossel] = useState(false);
+  const inicioToque = useRef<number | null>(null);
+
+  useEffect(() => {
+    if (carrosselPausado || interagindoComCarrossel) return;
+    const intervalo = window.setInterval(() => {
+      setConversaAtual((atual) => (atual + 1) % conversasExemplo.length);
+    }, 2000);
+    return () => window.clearInterval(intervalo);
+  }, [carrosselPausado, interagindoComCarrossel]);
+
+  function avancarConversa(passo: number) {
+    setConversaAtual((atual) => (atual + passo + conversasExemplo.length) % conversasExemplo.length);
+  }
+
   return (
     <main className="min-h-screen overflow-hidden bg-[#fffaf1] text-[#30342b]">
       <div className="bg-[#7e2630] px-4 py-2.5 text-center text-xs font-black tracking-wide text-white sm:text-sm">
@@ -325,8 +346,40 @@ function Index() {
           </p>
         </div>
 
-        <div className="mx-auto grid max-w-[1090px] items-start gap-7 md:grid-cols-2 lg:gap-9">
-          {conversasExemplo.map((conversa, indice) => {
+        <div
+          className="mx-auto max-w-[530px]"
+          role="region"
+          aria-roledescription="carrossel"
+          aria-label="Conversas ilustrativas sobre as receitas de Natal"
+          onMouseEnter={() => setInteragindoComCarrossel(true)}
+          onMouseLeave={() => setInteragindoComCarrossel(false)}
+          onFocusCapture={() => setInteragindoComCarrossel(true)}
+          onBlurCapture={(event) => {
+            if (!event.currentTarget.contains(event.relatedTarget)) {
+              setInteragindoComCarrossel(false);
+            }
+          }}
+        >
+          <div
+            className="overflow-hidden"
+            onTouchStart={(event) => {
+              inicioToque.current = event.touches[0]?.clientX ?? null;
+              setInteragindoComCarrossel(true);
+            }}
+            onTouchEnd={(event) => {
+              if (inicioToque.current !== null) {
+                const deslocamento = (event.changedTouches[0]?.clientX ?? inicioToque.current) - inicioToque.current;
+                if (Math.abs(deslocamento) > 50) avancarConversa(deslocamento < 0 ? 1 : -1);
+              }
+              inicioToque.current = null;
+              setInteragindoComCarrossel(false);
+            }}
+          >
+            <div
+              className="flex items-start transition-transform duration-500 ease-in-out motion-reduce:transition-none"
+              style={{ transform: `translateX(-${conversaAtual * 100}%)` }}
+            >
+              {conversasExemplo.map((conversa, indice) => {
             const ios = indice % 2 === 0;
             const textColor = ios ? "text-[#22282b]" : "text-white";
             const blueIcon = ios ? "text-[#1680cd]" : "text-white";
@@ -336,7 +389,7 @@ function Index() {
               <article
                 key={conversa.nome}
                 aria-label={"Simulação de tela de conversa com " + conversa.nome}
-                className="mx-auto w-full max-w-[510px] overflow-hidden border border-[#e3dfd8] bg-[#f1eee9] shadow-[0_6px_22px_rgba(35,35,30,0.1)]"
+                className="w-full shrink-0 overflow-hidden border border-[#e3dfd8] bg-[#f1eee9] shadow-[0_6px_22px_rgba(35,35,30,0.1)]"
                 style={{ fontFamily: "Arial, Helvetica, sans-serif" }}
               >
                 <BarraStatusConversa clara={ios} hora={statusTime} bateria={battery} />
@@ -439,8 +492,53 @@ function Index() {
                   </div>
                 )}
               </article>
-            );
-          })}
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="mt-5 flex items-center justify-center gap-3">
+            <button
+              type="button"
+              onClick={() => avancarConversa(-1)}
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-[#d9c9b9] bg-white text-[#7e2630] shadow-sm transition-colors hover:bg-[#f4e4d2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7e2630]"
+              aria-label="Conversa anterior"
+            >
+              <ChevronLeft size={23} />
+            </button>
+
+            <div className="flex items-center gap-2" aria-label="Selecionar conversa">
+              {conversasExemplo.map((conversa, indice) => (
+                <button
+                  type="button"
+                  key={conversa.nome}
+                  onClick={() => setConversaAtual(indice)}
+                  aria-label={`Exibir conversa ${indice + 1} de ${conversasExemplo.length}`}
+                  aria-current={indice === conversaAtual ? "true" : undefined}
+                  className={"h-2.5 rounded-full transition-all duration-200 " +
+                    (indice === conversaAtual ? "w-7 bg-[#7e2630]" : "w-2.5 bg-[#d1b7a4] hover:bg-[#a77c65]")}
+                />
+              ))}
+            </div>
+
+            <button
+              type="button"
+              onClick={() => avancarConversa(1)}
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-[#d9c9b9] bg-white text-[#7e2630] shadow-sm transition-colors hover:bg-[#f4e4d2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7e2630]"
+              aria-label="Próxima conversa"
+            >
+              <ChevronRight size={23} />
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setCarrosselPausado((atual) => !atual)}
+              aria-label={carrosselPausado ? "Retomar passagem automática" : "Pausar passagem automática"}
+              className="ml-1 flex h-10 w-10 items-center justify-center rounded-full border border-[#d9c9b9] bg-white text-[#7e2630] shadow-sm transition-colors hover:bg-[#f4e4d2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7e2630]"
+            >
+              {carrosselPausado ? <Play size={18} fill="currentColor" /> : <Pause size={18} fill="currentColor" />}
+            </button>
+          </div>
         </div>
         <div className="mt-10 text-center"><Botao>VER AS OFERTAS DE NATAL</Botao></div>
       </section>
