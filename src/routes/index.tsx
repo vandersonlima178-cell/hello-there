@@ -322,7 +322,6 @@ function Index() {
             Confira exemplos de como compartilhar receitas e tirar dúvidas sobre o e-book.
           </p>
           <p className="mx-auto mt-4 max-w-2xl rounded-xl border border-[#e5cbab] bg-[#fff0dc] px-5 py-3 text-sm font-semibold leading-relaxed text-[#74523e]">
-          
           </p>
         </div>
 
