@@ -3,10 +3,8 @@ import { useState, type ReactNode } from "react";
 import {
   ArrowRight,
   ArrowLeft,
-  Wifi,
   Video,
   Smile,
-  Signal,
   Paperclip,
   Mic,
   Camera,
@@ -150,6 +148,38 @@ function Titulo({ tag, children, inverse = false }: { tag: string; children: Rea
     <div className="mx-auto mb-9 max-w-3xl text-center">
       <span className={"mb-3 inline-block text-xs font-black uppercase tracking-[0.22em] " + (inverse ? "text-[#ffd78e]" : "text-[#a94834]")}>{tag}</span>
       <h2 className={"font-display text-3xl font-black leading-tight sm:text-4xl " + (inverse ? "text-white" : "text-[#30342b]")}>{children}</h2>
+    </div>
+  );
+}
+
+function BarraStatusConversa({ clara, hora, bateria }: { clara: boolean; hora: string; bateria: number }) {
+  return (
+    <div
+      className={"flex h-[28px] items-center justify-between px-[13px] font-sans leading-none " +
+        (clara ? "bg-[#f8f8f8] text-[#202425]" : "bg-[#075e54] text-white")}
+      aria-hidden="true"
+    >
+      <span className="text-[13px] font-semibold tabular-nums tracking-[-0.15px]">{hora}</span>
+      <div className="flex items-center gap-[5px]">
+        {/* Desenho vetorial estável: sem glifos quebrados nem caracteres falsos de operadora. */}
+        <svg viewBox="0 0 18 14" width="18" height="14" fill="currentColor">
+          <rect x="1" y="10" width="3" height="3" rx=".55" />
+          <rect x="5.1" y="7.6" width="3" height="5.4" rx=".55" />
+          <rect x="9.2" y="4.7" width="3" height="8.3" rx=".55" />
+          <rect x="13.3" y="1.3" width="3" height="11.7" rx=".55" />
+        </svg>
+        <svg viewBox="0 0 20 15" width="18" height="14" fill="none" stroke="currentColor" strokeLinecap="round">
+          <path d="M2.2 5.25a12.1 12.1 0 0 1 15.6 0" strokeWidth="2" />
+          <path d="M5.3 8.3a7.6 7.6 0 0 1 9.4 0" strokeWidth="2" />
+          <path d="M8.7 11.45a2.3 2.3 0 0 1 2.6 0" strokeWidth="2.4" />
+        </svg>
+        <span className="ml-[2px] text-[11px] font-medium tabular-nums">{bateria}%</span>
+        <svg viewBox="0 0 28 14" width="27" height="14" fill="none">
+          <rect x=".8" y="1" width="23" height="12" rx="2.6" stroke="currentColor" strokeWidth="1.35" opacity=".86" />
+          <rect x="3.2" y="3.2" width={17.7 * bateria / 100} height="7.6" rx="1.1" fill="currentColor" />
+          <rect x="25.25" y="4.5" width="1.9" height="5" rx=".8" fill="currentColor" opacity=".8" />
+        </svg>
+      </div>
     </div>
   );
 }
@@ -310,19 +340,7 @@ function Index() {
                 className="mx-auto w-full max-w-[510px] overflow-hidden border border-[#e3dfd8] bg-[#f1eee9] shadow-[0_6px_22px_rgba(35,35,30,0.1)]"
                 style={{ fontFamily: "Arial, Helvetica, sans-serif" }}
               >
-                {/* Barra de sistema do aparelho, imitando a estrutura da referência. */}
-                <div className={"relative flex h-[31px] items-center justify-between px-3 text-[12px] font-semibold " + (ios ? "bg-[#f8f8f8] text-[#1c1c1c]" : "bg-[#075e54] text-white")}>
-                  <span className={ios ? "font-bold tracking-tight" : ""}>{ios ? "▂▃▅ VIVO" : statusTime}</span>
-                  {ios && <span className="absolute left-1/2 -translate-x-1/2 text-[13px]">{statusTime}</span>}
-                  <span className="flex items-center gap-[5px]" aria-hidden="true">
-                    <Signal size={13} strokeWidth={2.6} />
-                    <Wifi size={14} strokeWidth={2.5} />
-                    <span>{battery}%</span>
-                    <span className={"relative block h-[12px] w-[23px] rounded-[3px] border-[1.3px] p-[1px] after:absolute after:-right-[4px] after:top-[3px] after:h-[4px] after:w-[2px] after:rounded-[1px] " + (ios ? "border-[#282828] after:bg-[#282828]" : "border-white after:bg-white")}>
-                      <span className={"block h-full rounded-[1px] " + (ios ? "bg-[#252525]" : "bg-white")} style={{width:battery+"%"}} />
-                    </span>
-                  </span>
-                </div>
+                <BarraStatusConversa clara={ios} hora={statusTime} bateria={battery} />
 
                 <div className={"flex h-[67px] items-center gap-[9px] border-b px-[11px] " + (ios ? "border-[#e6e6e6] bg-[#f8f8f8] text-[#1e2022]" : "border-[#075e54] bg-[#075e54] text-white")}>
                   <ArrowLeft size={26} strokeWidth={2.6} className={"shrink-0 " + blueIcon} aria-hidden="true" />
@@ -342,7 +360,6 @@ function Index() {
                     <Video size={23} strokeWidth={2.2} />
                     <Phone size={22} strokeWidth={2.2} />
                     {!ios && <MoreVertical size={20} strokeWidth={2.4} />}
-                    {ios && <MoreVertical size={19} strokeWidth={2.1} />}
                   </div>
                 </div>
 
@@ -405,7 +422,7 @@ function Index() {
                     <span className="text-[33px] font-light leading-none">+</span>
                     <div className="flex h-[38px] min-w-0 flex-1 items-center gap-[8px] rounded-full border border-[#dedede] bg-white px-[14px]">
                       <span className="min-w-0 flex-1 truncate text-[16px] text-[#929292]">Mensagem</span>
-                      <Camera size={23} strokeWidth={2.1} className="shrink-0" />
+                      <Camera size={23} strokeWidth={2} className="shrink-0" />
                     </div>
                     <Mic size={25} strokeWidth={1.9} className="shrink-0" />
                   </div>
