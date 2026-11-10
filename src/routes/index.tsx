@@ -313,10 +313,10 @@ function Index() {
       <section id="conversas" className="bg-[#fff8ee] px-4 py-14 sm:py-20" aria-labelledby="titulo-conversas">
         <div className="mx-auto mb-10 max-w-3xl text-center">
           <span className="mb-3 inline-flex items-center gap-2 rounded-full bg-[#f0e6da] px-4 py-2 text-xs font-black uppercase tracking-[0.16em] text-[#8a3b37]">
-            <MessageCircle size={16} /> Printis das Conversas dos nossos clientes
+            <MessageCircle size={16} /> Printis das Conversas dos nossos clientes.
           </span>
           <h2 id="titulo-conversas" className="font-display text-3xl font-black leading-tight text-[#4d2226] sm:text-4xl">
-            Um Natal cheio de receitas para compartilhar 💬
+            Um Natal cheio de receitas para compartilhar🎄✨
           </h2>
           <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-[#74685f] sm:text-base">
 
