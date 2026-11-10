@@ -63,37 +63,42 @@ const bonus = [
 
 const conversasExemplo = [
   {
-    tema: "Receitas para iniciantes",
-    avatar: "C",
-    avatarCor: "bg-[#a66c65]",
+    nome: "Juliana A.",
+    foto: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=144&h=144&fit=crop&crop=faces&auto=format&q=80",
     mensagens: [
-      { tipo: "recebida", texto: "Oi! Nunca fiz uma ceia completa. As receitas são fáceis?", horario: "09:41" },
-      { tipo: "enviada", texto: "Oi! 😊 Sim, o material reúne 200 receitas de Natal com instruções simples, inclusive para quem está começando.", horario: "09:42" },
-      { tipo: "recebida", texto: "Que bom! Quero preparar algo especial para minha família 🎄", horario: "09:43" },
+      { tipo: "recebida", texto: "Oi, bom dia! 🎄 Nunca fiz a ceia de Natal sozinha. As receitas são fáceis?", horario: "10:20" },
+      { tipo: "enviada", texto: "Bom dia! 😊 Sim! O material tem instruções simples, inclusive para quem está começando.", horario: "10:21" },
+      { tipo: "recebida", texto: "Ahh, que bom! Quero preparar algo especial pra minha família ❤️", horario: "10:23" },
     ],
   },
   {
-    tema: "Variedade para a ceia",
-    avatar: "N",
-    avatarCor: "bg-[#6b8b7b]",
+    nome: "Camila R.",
+    foto: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=144&h=144&fit=crop&crop=faces&auto=format&q=80",
     mensagens: [
-      { tipo: "recebida", texto: "Tem receitas de pratos salgados e também sobremesas?", horario: "14:12" },
-      { tipo: "enviada", texto: "Tem sim! Você encontra entradas, pratos principais, doces e bebidas para montar sua ceia.", horario: "14:13" },
-      { tipo: "recebida", texto: "Ótimo! Estava procurando tudo em um só lugar.", horario: "14:14" },
+      { tipo: "recebida", texto: "Boa tarde! Tem só receitas doces ou vem salgados também?", horario: "14:35" },
+      { tipo: "enviada", texto: "Oii! Tem entradas, pratos principais, sobremesas e bebidas 😍", horario: "14:36" },
+      { tipo: "recebida", texto: "Perfeito! Assim fica fácil organizar o cardápio inteiro 🥰", horario: "14:38" },
     ],
   },
   {
-    tema: "Acesso ao e-book",
-    avatar: "M",
-    avatarCor: "bg-[#a27c4f]",
+    nome: "Fernanda M.",
+    foto: "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=144&h=144&fit=crop&crop=faces&auto=format&q=80",
     mensagens: [
-      { tipo: "recebida", texto: "Olá, posso consultar as receitas pelo celular?", horario: "16:26" },
-      { tipo: "enviada", texto: "Pode! 📱 O material é digital e pode ser consultado pelo celular, tablet ou computador.", horario: "16:27" },
-      { tipo: "recebida", texto: "Perfeito, assim consigo acompanhar na cozinha!", horario: "16:29" },
+      { tipo: "recebida", texto: "Boa noite! O livro é digital? Posso abrir pelo celular enquanto cozinho?", horario: "18:09" },
+      { tipo: "enviada", texto: "Isso mesmo! 📱 Dá pra consultar no celular, no tablet ou no computador.", horario: "18:10" },
+      { tipo: "recebida", texto: "Maravilha, era exatamente o que eu precisava! Obrigada 💕", horario: "18:12" },
+    ],
+  },
+  {
+    nome: "Renata L.",
+    foto: "https://images.unsplash.com/photo-1524250502761-1ac6f2e30d43?w=144&h=144&fit=crop&crop=faces&auto=format&q=80",
+    mensagens: [
+      { tipo: "recebida", texto: "Oii! Vi que são 200 receitas 🎅 Tem opções de sobremesa pra ceia?", horario: "09:55" },
+      { tipo: "enviada", texto: "Tem sim! Rabanadas, pavês e várias outras ideias natalinas.", horario: "09:56" },
+      { tipo: "recebida", texto: "Amei as opções! Vou conferir os detalhes dos bônus 🎁", horario: "09:58" },
     ],
   },
 ];
-
 const faq = [
   ["São realmente 200 receitas diferentes?", "Sim! São 200 receitas entre entradas, pratos, sobremesas e bebidas."],
   ["Como vou receber?", "Você recebe o acesso imediatamente pelo WhatsApp após a confirmação do pagamento."],
@@ -259,47 +264,58 @@ function Index() {
         </div>
       </section>
 
-      <section id="conversas" className="bg-[#fffaf1] px-5 py-16 sm:py-20">
-        <Titulo tag="Conversas no estilo WhatsApp">Veja exemplos de dúvidas e respostas</Titulo>
-        <p className="mx-auto -mt-5 mb-9 max-w-2xl text-center text-sm leading-relaxed text-[#766a60]">
-          Conversas <strong>ilustrativas e fictícias</strong> para mostrar como as pessoas podem tirar dúvidas sobre o e-book. Não são prints nem avaliações reais de compradores.
-        </p>
-        <div className="mx-auto grid max-w-6xl gap-5 lg:grid-cols-3">
+      <section id="conversas" className="bg-[#fff8ee] px-4 py-16 sm:px-5 sm:py-20">
+        <div className="mx-auto mb-9 max-w-3xl text-center">
+          <span className="mb-3 inline-flex items-center gap-2 rounded-full bg-[#f0e6da] px-4 py-2 text-xs font-black uppercase tracking-[0.16em] text-[#8a3b37]">
+            <MessageCircle size={16} /> Conversas ilustrativas
+          </span>
+          <h2 className="font-display text-3xl font-black leading-tight text-[#4d2226] sm:text-4xl">
+            Veja como são as conversas sobre nossas receitas 💬
+          </h2>
+          <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-[#74685f] sm:text-base">
+            Exemplos de dúvidas e respostas apresentados como prints de WhatsApp.
+          </p>
+          <p className="mx-auto mt-3 max-w-2xl rounded-lg border border-[#ddc7a4] bg-[#fff0d5] px-4 py-2 text-xs font-bold leading-relaxed text-[#735336]">
+            ILUSTRAÇÃO: nomes, fotografias e mensagens são fictícios ou ilustrativos. Não representam depoimentos de clientes reais.
+          </p>
+        </div>
+        <div className="mx-auto grid max-w-6xl gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {conversasExemplo.map((conversa) => (
-            <article key={conversa.tema} className="overflow-hidden rounded-[1.4rem] border border-[#dce0d4] bg-white shadow-[0_12px_36px_rgba(31,60,42,0.1)]">
-              <div className="flex items-center justify-between gap-2 bg-[#075e54] px-4 py-3 text-white">
-                <div className="flex min-w-0 items-center gap-3">
-                  <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-2 border-white/50 text-lg font-black text-white ${conversa.avatarCor}`} aria-hidden="true">{conversa.avatar}</span>
-                  <div className="min-w-0">
-                    <p className="truncate text-sm font-extrabold">Conversa ilustrativa</p>
-                    <p className="truncate text-xs text-[#d4f1e9]">{conversa.tema}</p>
-                  </div>
-                </div>
-                <span className="flex shrink-0 items-center gap-3 text-[#e1f2eb]" aria-hidden="true"><Phone size={17}/><MoreVertical size={18}/></span>
+            <article key={conversa.nome} className="mx-auto w-full max-w-[390px] overflow-hidden rounded-[1.1rem] border border-[#d4dbd1] bg-[#ece5da] shadow-[0_15px_30px_rgba(38,48,41,0.16)]">
+              <div className="flex items-center justify-between bg-[#075e54] px-4 pt-2 text-[10px] font-semibold text-white">
+                <span>9:41</span><span aria-hidden="true" className="tracking-wide">●●● ▰</span>
               </div>
-              <div className="flex min-h-[340px] flex-col gap-3 bg-[#ede6db] px-3 py-5 sm:px-4" style={{ backgroundImage: "radial-gradient(#cfc5b6 0.7px, transparent 0.7px)", backgroundSize: "21px 21px" }}>
-                <span className="mx-auto mb-1 rounded-md bg-[#fff8e8] px-3 py-1 text-[10px] font-extrabold uppercase tracking-wider text-[#806e5b] shadow-sm">Simulação • exemplo</span>
+              <div className="flex min-h-[67px] items-center gap-2 bg-[#075e54] px-3 pb-3 pt-2 text-white">
+                <span className="text-xl leading-none text-[#e3f0eb]" aria-hidden="true">‹</span>
+                <img src={conversa.foto} alt={"Retrato ilustrativo de " + conversa.nome} width={48} height={48} loading="lazy" className="h-11 w-11 shrink-0 rounded-full border-2 border-white/50 bg-[#d9d9d9] object-cover" />
+                <div className="min-w-0 flex-1"><p className="truncate text-sm font-extrabold">{conversa.nome}</p><p className="truncate text-[11px] text-[#d1eee6]">conversa fictícia</p></div>
+                <Phone size={17} className="shrink-0 text-[#d9eee8]" aria-hidden="true" />
+                <MoreVertical size={18} className="shrink-0 text-[#d9eee8]" aria-hidden="true" />
+              </div>
+              <div className="flex min-h-[397px] flex-col gap-3 px-3 pb-5 pt-4" style={{ backgroundColor: "#e9e3da", backgroundImage: "radial-gradient(#d2c7bb 0.7px, transparent 0.7px)", backgroundSize: "18px 18px" }}>
+                <span className="mx-auto mb-1 rounded-md bg-[#fff9e9] px-3 py-1 text-center text-[10px] font-black uppercase tracking-wider text-[#7a6e5c] shadow-sm">Exemplo ilustrativo</span>
                 {conversa.mensagens.map((mensagem, i) => (
-                  <div key={i} className={`max-w-[89%] rounded-xl px-3 py-2.5 shadow-sm ${mensagem.tipo === "enviada" ? "self-end rounded-tr-sm bg-[#d9fdd3]" : "self-start rounded-tl-sm bg-white"}`}>
-                    <p className="text-[13px] leading-[1.55] text-[#26322d]">{mensagem.texto}</p>
-                    <div className="mt-1 flex items-center justify-end gap-1 text-[10px] text-[#7b8880]">
-                      <span>{mensagem.horario}</span>
-                      {mensagem.tipo === "enviada" && <CheckCheck size={14} className="text-[#4c99be]" aria-label="Mensagem enviada" />}
+                  <div key={i} className={"relative max-w-[91%] rounded-[11px] px-3 py-2.5 shadow-sm " + (mensagem.tipo === "enviada" ? "self-end rounded-tr-none bg-[#d9fdd3]" : "self-start rounded-tl-none bg-white")}>
+                    <p className="whitespace-pre-wrap text-[13px] leading-[1.48] text-[#27312b]">{mensagem.texto}</p>
+                    <div className="mt-1 flex items-center justify-end gap-1 text-[10px] text-[#7d8983]">
+                      {mensagem.horario}
+                      {mensagem.tipo === "enviada" && <CheckCheck size={14} className="text-[#4c99be]" aria-hidden="true" />}
                     </div>
                   </div>
                 ))}
               </div>
-              <div className="flex items-center justify-center gap-2 border-t border-[#e5e2da] bg-[#f7f7f4] px-4 py-3 text-xs font-bold text-[#537467]">
-                <MessageCircle size={16} /> Exemplo de conversa no WhatsApp
+              <div className="flex items-center gap-2 border-t border-[#d7ddd5] bg-[#f1efec] px-3 py-3" aria-hidden="true">
+                <span className="flex h-9 flex-1 items-center rounded-full bg-white px-3 text-xs text-[#a5a8a4]">Mensagem</span>
+                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#11816d] text-white"><MessageCircle size={17}/></span>
               </div>
             </article>
           ))}
         </div>
-        <p className="mx-auto mt-6 max-w-2xl text-center text-xs leading-relaxed text-[#8c8175]">
-          Para mostrar depoimentos autênticos, substitua estes exemplos por conversas reais, com autorização dos participantes e dados pessoais ocultados.
+        <p className="mx-auto mt-7 max-w-2xl text-center text-xs leading-relaxed text-[#827466]">
+          Esta é uma demonstração visual, não uma reprodução de conversas reais. Para exibir avaliações de compradores, utilize mensagens autênticas com autorização.
         </p>
+        <div className="mt-8 text-center"><Botao>VER AS OFERTAS DE NATAL</Botao></div>
       </section>
-
       <section id="ofertas" className="scroll-mt-4 bg-[#f2e4cf] px-5 py-16 sm:py-20">
         <Titulo tag="Escolha a opção ideal para você">Seu Natal mais saboroso começa aqui</Titulo>
         <div className="mx-auto grid max-w-4xl items-stretch gap-6 md:grid-cols-2">
