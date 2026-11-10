@@ -5,7 +5,6 @@ import {
   BookOpen,
   Check,
   ChevronDown,
-  Clock3,
   Gift,
   Heart,
   LockKeyhole,
