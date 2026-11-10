@@ -308,9 +308,10 @@ function Index() {
                 key={conversa.nome}
                 aria-label={"Simulação de tela de conversa com " + conversa.nome}
                 className="mx-auto w-full max-w-[510px] overflow-hidden border border-[#e3dfd8] bg-[#f1eee9] shadow-[0_6px_22px_rgba(35,35,30,0.1)]"
+                style={{ fontFamily: "Arial, Helvetica, sans-serif" }}
               >
                 {/* Barra de sistema do aparelho, imitando a estrutura da referência. */}
-                <div className={"relative flex h-[31px] items-center justify-between px-3 font-sans text-[12px] font-semibold " + (ios ? "bg-[#f8f8f8] text-[#1c1c1c]" : "bg-[#075e54] text-white")}>
+                <div className={"relative flex h-[31px] items-center justify-between px-3 text-[12px] font-semibold " + (ios ? "bg-[#f8f8f8] text-[#1c1c1c]" : "bg-[#075e54] text-white")}>
                   <span className={ios ? "font-bold tracking-tight" : ""}>{ios ? "▂▃▅ VIVO" : statusTime}</span>
                   {ios && <span className="absolute left-1/2 -translate-x-1/2 text-[13px]">{statusTime}</span>}
                   <span className="flex items-center gap-[5px]" aria-hidden="true">
@@ -323,7 +324,7 @@ function Index() {
                   </span>
                 </div>
 
-                <div className={"flex h-[67px] items-center gap-[9px] border-b px-[11px] font-sans " + (ios ? "border-[#e6e6e6] bg-[#f8f8f8] text-[#1e2022]" : "border-[#075e54] bg-[#075e54] text-white")}>
+                <div className={"flex h-[67px] items-center gap-[9px] border-b px-[11px] " + (ios ? "border-[#e6e6e6] bg-[#f8f8f8] text-[#1e2022]" : "border-[#075e54] bg-[#075e54] text-white")}>
                   <ArrowLeft size={26} strokeWidth={2.6} className={"shrink-0 " + blueIcon} aria-hidden="true" />
                   <img
                     src={conversa.foto}
@@ -333,7 +334,7 @@ function Index() {
                     loading="lazy"
                     className="h-[48px] w-[48px] shrink-0 rounded-full object-cover"
                   />
-                  <div className={"min-w-0 flex-1 font-sans " + textColor}>
+                  <div className={"min-w-0 flex-1 " + textColor}>
                     <div className="truncate text-[17px] font-semibold leading-[1.2]">{conversa.nome}</div>
                     <div className={"mt-[2px] text-[13px] leading-[1.2] " + (ios ? "text-[#858585]" : "text-[#d7ece8]")}>online</div>
                   </div>
@@ -346,7 +347,7 @@ function Index() {
                 </div>
 
                 <div
-                  className="flex flex-col gap-[5px] px-[14px] pb-[17px] pt-[12px] font-sans"
+                  className="flex flex-col gap-[5px] px-[14px] pb-[17px] pt-[12px]"
                   style={{
                     backgroundColor:"#eeeae5",
                     backgroundImage:"radial-gradient(circle at 22% 36%,rgba(255,255,255,.25),transparent 46%),radial-gradient(circle at 82% 65%,rgba(211,202,189,.18),transparent 38%)",
@@ -400,7 +401,7 @@ function Index() {
 
                 {/* Input e microfone reproduzem os dois padrões de tela enviados; não são interativos. */}
                 {ios ? (
-                  <div className="flex h-[57px] items-center gap-[9px] border-t border-[#e2ddd7] bg-[#f6f6f6] px-[9px] font-sans text-[#258ad2]" aria-hidden="true">
+                  <div className="flex h-[57px] items-center gap-[9px] border-t border-[#e2ddd7] bg-[#f6f6f6] px-[9px] text-[#258ad2]" aria-hidden="true">
                     <span className="text-[33px] font-light leading-none">+</span>
                     <div className="flex h-[38px] min-w-0 flex-1 items-center gap-[8px] rounded-full border border-[#dedede] bg-white px-[14px]">
                       <span className="min-w-0 flex-1 truncate text-[16px] text-[#929292]">Mensagem</span>
@@ -409,7 +410,7 @@ function Index() {
                     <Mic size={25} strokeWidth={1.9} className="shrink-0" />
                   </div>
                 ) : (
-                  <div className="flex h-[68px] items-center gap-[8px] bg-[#eeeae5] px-[8px] pb-[7px] pt-[3px] font-sans" aria-hidden="true">
+                  <div className="flex h-[68px] items-center gap-[8px] bg-[#eeeae5] px-[8px] pb-[7px] pt-[3px]" aria-hidden="true">
                     <div className="flex h-[49px] min-w-0 flex-1 items-center gap-[10px] rounded-full bg-white px-[13px]">
                       <Smile size={24} className="shrink-0 text-[#7b817e]" />
                       <span className="min-w-0 flex-1 truncate text-[16px] text-[#959995]">Mensagem</span>
