@@ -8,6 +8,10 @@ import {
   Gift,
   Heart,
   LockKeyhole,
+  MessageCircle,
+  CheckCheck,
+  MoreVertical,
+  Phone,
   ShieldCheck,
   Sparkles,
   Star,
@@ -57,10 +61,37 @@ const bonus = [
   { titulo: "Ceia Econômica", descricao: "10 menus completos por menos de R$150.", valor: "19,90" },
 ];
 
-const depoimentos = [
-  ["Patrícia R.", "Fiz a rabanada e o tender, todo mundo pediu a receita! 🎄"],
-  ["Marta O.", "Nunca tinha feito ceia sozinha. Ficou perfeita, muito fácil de seguir."],
-  ["Sônia A.", "O pavê de chocolate foi o sucesso da noite! Amei o livro."],
+const conversasExemplo = [
+  {
+    tema: "Receitas para iniciantes",
+    avatar: "C",
+    avatarCor: "bg-[#a66c65]",
+    mensagens: [
+      { tipo: "recebida", texto: "Oi! Nunca fiz uma ceia completa. As receitas são fáceis?", horario: "09:41" },
+      { tipo: "enviada", texto: "Oi! 😊 Sim, o material reúne 200 receitas de Natal com instruções simples, inclusive para quem está começando.", horario: "09:42" },
+      { tipo: "recebida", texto: "Que bom! Quero preparar algo especial para minha família 🎄", horario: "09:43" },
+    ],
+  },
+  {
+    tema: "Variedade para a ceia",
+    avatar: "N",
+    avatarCor: "bg-[#6b8b7b]",
+    mensagens: [
+      { tipo: "recebida", texto: "Tem receitas de pratos salgados e também sobremesas?", horario: "14:12" },
+      { tipo: "enviada", texto: "Tem sim! Você encontra entradas, pratos principais, doces e bebidas para montar sua ceia.", horario: "14:13" },
+      { tipo: "recebida", texto: "Ótimo! Estava procurando tudo em um só lugar.", horario: "14:14" },
+    ],
+  },
+  {
+    tema: "Acesso ao e-book",
+    avatar: "M",
+    avatarCor: "bg-[#a27c4f]",
+    mensagens: [
+      { tipo: "recebida", texto: "Olá, posso consultar as receitas pelo celular?", horario: "16:26" },
+      { tipo: "enviada", texto: "Pode! 📱 O material é digital e pode ser consultado pelo celular, tablet ou computador.", horario: "16:27" },
+      { tipo: "recebida", texto: "Perfeito, assim consigo acompanhar na cozinha!", horario: "16:29" },
+    ],
+  },
 ];
 
 const faq = [
@@ -228,17 +259,45 @@ function Index() {
         </div>
       </section>
 
-      <section className="px-5 py-16 sm:py-20">
-        <Titulo tag="Comentários sobre as receitas">Quem já preparou, compartilhou</Titulo>
-        <div className="mx-auto grid max-w-6xl gap-5 md:grid-cols-3">
-          {depoimentos.map(([nome, relato]) => (
-            <div key={nome} className="rounded-2xl border border-[#eee0d0] bg-white p-6 shadow-sm">
-              <div className="mb-4 flex gap-1 text-[#d9a34d]" aria-label="5 estrelas">{Array.from({ length: 5 }).map((_, i) => <Star size={17} fill="currentColor" key={i} />)}</div>
-              <p className="min-h-24 leading-relaxed text-[#625950]">“{relato}”</p>
-              <div className="mt-5 border-t border-[#f0e4d6] pt-4 font-black text-[#4b352f]">{nome}</div>
-            </div>
+      <section id="conversas" className="bg-[#fffaf1] px-5 py-16 sm:py-20">
+        <Titulo tag="Conversas no estilo WhatsApp">Veja exemplos de dúvidas e respostas</Titulo>
+        <p className="mx-auto -mt-5 mb-9 max-w-2xl text-center text-sm leading-relaxed text-[#766a60]">
+          Conversas <strong>ilustrativas e fictícias</strong> para mostrar como as pessoas podem tirar dúvidas sobre o e-book. Não são prints nem avaliações reais de compradores.
+        </p>
+        <div className="mx-auto grid max-w-6xl gap-5 lg:grid-cols-3">
+          {conversasExemplo.map((conversa) => (
+            <article key={conversa.tema} className="overflow-hidden rounded-[1.4rem] border border-[#dce0d4] bg-white shadow-[0_12px_36px_rgba(31,60,42,0.1)]">
+              <div className="flex items-center justify-between gap-2 bg-[#075e54] px-4 py-3 text-white">
+                <div className="flex min-w-0 items-center gap-3">
+                  <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-2 border-white/50 text-lg font-black text-white ${conversa.avatarCor}`} aria-hidden="true">{conversa.avatar}</span>
+                  <div className="min-w-0">
+                    <p className="truncate text-sm font-extrabold">Conversa ilustrativa</p>
+                    <p className="truncate text-xs text-[#d4f1e9]">{conversa.tema}</p>
+                  </div>
+                </div>
+                <span className="flex shrink-0 items-center gap-3 text-[#e1f2eb]" aria-hidden="true"><Phone size={17}/><MoreVertical size={18}/></span>
+              </div>
+              <div className="flex min-h-[340px] flex-col gap-3 bg-[#ede6db] px-3 py-5 sm:px-4" style={{ backgroundImage: "radial-gradient(#cfc5b6 0.7px, transparent 0.7px)", backgroundSize: "21px 21px" }}>
+                <span className="mx-auto mb-1 rounded-md bg-[#fff8e8] px-3 py-1 text-[10px] font-extrabold uppercase tracking-wider text-[#806e5b] shadow-sm">Simulação • exemplo</span>
+                {conversa.mensagens.map((mensagem, i) => (
+                  <div key={i} className={`max-w-[89%] rounded-xl px-3 py-2.5 shadow-sm ${mensagem.tipo === "enviada" ? "self-end rounded-tr-sm bg-[#d9fdd3]" : "self-start rounded-tl-sm bg-white"}`}>
+                    <p className="text-[13px] leading-[1.55] text-[#26322d]">{mensagem.texto}</p>
+                    <div className="mt-1 flex items-center justify-end gap-1 text-[10px] text-[#7b8880]">
+                      <span>{mensagem.horario}</span>
+                      {mensagem.tipo === "enviada" && <CheckCheck size={14} className="text-[#4c99be]" aria-label="Mensagem enviada" />}
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <div className="flex items-center justify-center gap-2 border-t border-[#e5e2da] bg-[#f7f7f4] px-4 py-3 text-xs font-bold text-[#537467]">
+                <MessageCircle size={16} /> Exemplo de conversa no WhatsApp
+              </div>
+            </article>
           ))}
         </div>
+        <p className="mx-auto mt-6 max-w-2xl text-center text-xs leading-relaxed text-[#8c8175]">
+          Para mostrar depoimentos autênticos, substitua estes exemplos por conversas reais, com autorização dos participantes e dados pessoais ocultados.
+        </p>
       </section>
 
       <section id="ofertas" className="scroll-mt-4 bg-[#f2e4cf] px-5 py-16 sm:py-20">
