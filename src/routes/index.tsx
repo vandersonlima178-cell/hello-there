@@ -8,69 +8,21 @@ import {
   Paperclip,
   Mic,
   Camera,
-  BookOpen,
   Check,
-  ChevronDown,
-  Play,
-  Pause,
   ChevronRight,
   ChevronLeft,
-  Gift,
-  Heart,
-  LockKeyhole,
+  Play,
+  Pause,
   MessageCircle,
   CheckCheck,
   MoreVertical,
   Phone,
-  ShieldCheck,
-  Sparkles,
-  Star,
-  UtensilsCrossed,
 } from "lucide-react";
-import ebook from "@/assets/ebook.jpg";
 
 const CHECKOUT_BASICO = "#ofertas";
 const CHECKOUT_PREMIUM = "#ofertas";
 
-// Fotografias selecionadas do Pexels, com licença gratuita. O livro mantém sua capa original.
-const photo = (id: number, width = 1000) =>
-  "https://images.pexels.com/photos/" + id + "/pexels-photo-" + id + ".jpeg?auto=compress&cs=tinysrgb&w=" + width;
-
-const fotos = {
-  hero: photo(6210762, 1400),
-  ceia: photo(5727975, 1100),
-  tender: photo(15362097, 800),
-  rabanada: photo(15820912, 800),
-  panetone: photo(16336319, 800),
-  pave: photo(15455285, 800),
-  biscoitos: photo(10366292, 800),
-  detalhes: photo(10397205, 1000),
-};
-
-const vantagens = [
-  "200 receitas exclusivas de Natal",
-  "Entradas, pratos principais, sobremesas e bebidas",
-  "Ceias tradicionais e modernas",
-  "Instruções simples e diretas",
-  "Ideal para iniciantes",
-  "Ingredientes fáceis de encontrar",
-];
-
-const receitas = [
-  { nome: "Peru Assado com Ervas", categoria: "Pratos principais", imagem: fotos.ceia },
-  { nome: "Tender com Abacaxi", categoria: "Clássicos da ceia", imagem: fotos.tender },
-  { nome: "Rabanada Especial", categoria: "Sobremesas", imagem: fotos.rabanada },
-  { nome: "Panettone Caseiro", categoria: "Receitas natalinas", imagem: fotos.panetone },
-  { nome: "Pavê de Chocolate", categoria: "Sobremesas", imagem: fotos.pave },
-  { nome: "Cookies de Gengibre", categoria: "Doces e biscoitos", imagem: fotos.biscoitos },
-];
-
-const bonus = [
-  { titulo: "Guia da Ceia Perfeita", descricao: "Listas, horários e etapas para deixar tudo pronto sem estresse.", valor: "29,90" },
-  { titulo: "Guia de Decoração da Mesa", descricao: "Cores, arranjos e combinações simples que encantam.", valor: "24,90" },
-  { titulo: "Ceia Econômica", descricao: "10 menus completos por menos de R$150.", valor: "19,90" },
-];
-
+// As conversas e os controles de carrossel abaixo foram preservados do projeto anterior.
 const conversasExemplo = [
   {
     nome: "Juliana A.",
@@ -117,12 +69,49 @@ const conversasExemplo = [
     ],
   },
 ];
-const faq = [
-  ["São realmente 200 receitas diferentes?", "Sim! São 200 receitas entre entradas, pratos, sobremesas e bebidas."],
-  ["Como vou receber?", "Você recebe o acesso imediatamente pelo WhatsApp após a confirmação do pagamento."],
-  ["Não sei cozinhar muito bem, é para mim?", "Sim! O passo a passo é simples e pensado para iniciantes."],
-  ["Posso acessar pelo celular?", "Pode, no celular, tablet ou computador. Também pode imprimir."],
-  ["E se eu não gostar?", "Você tem 7 dias de garantia. Devolvemos 100% do valor."],
+
+
+const vantagensNatal = [
+  "🎄 200 Receitas Exclusivas de Natal",
+  "🍗 Cardápios completos: entradas, pratos principais, sobremesas e bebidas",
+  "✨ Inspiração das ceias tradicionais e modernas",
+  "⏰ Economia de tempo com instruções simples e diretas",
+  "👩‍🍳 Ideal para iniciantes e amantes da cozinha",
+  "💚 Ingredientes fáceis de encontrar em qualquer mercado",
+];
+
+const catalogoNatal = [
+  ["Peru Assado com Ervas", "350"],
+  ["Tender de Natal com Abacaxi", "280"],
+  ["Rabanada Especial de Natal", "220"],
+  ["Panettone Caseiro Tradicional", "245"],
+  ["Chester Glaceado com Mel", "320"],
+  ["Farofa Natalina Completa", "180"],
+  ["Bacalhau à Portuguesa", "265"],
+  ["Arroz de Natal com Frutas", "195"],
+  ["Pavê de Chocolate Cremoso", "310"],
+  ["Torta de Nozes e Castanhas", "285"],
+  ["Salada de Frutas Tropicais", "120"],
+  ["Bolo Rei Português", "230"],
+  ["Ponche de Frutas Natalino", "145"],
+  ["Cookies de Gengibre de Natal", "165"],
+] as const;
+
+const itensBasico = [
+  "200 Receitas de Natal – Acesso Vitalício",
+  "Acesso imediato pelo WhatsApp",
+  "Receitas completas e testadas",
+  "Garantia de 7 dias",
+];
+
+const itensPremium = [
+  "200 Receitas de Natal completas",
+  "Entradas, pratos principais, sobremesas e bebidas",
+  "Ingredientes fáceis de encontrar",
+  "Passo a passo detalhado",
+  "Acesso vitalício",
+  "Acesso imediato pelo WhatsApp",
+  "Garantia de 7 dias",
 ];
 
 export const Route = createFileRoute("/")({
@@ -144,15 +133,6 @@ function Botao({ children, href = "#ofertas", light = false }: { children: React
     <a href={href} className={"group inline-flex min-h-14 w-full items-center justify-center gap-3 rounded-xl px-6 py-4 text-center text-base font-black shadow-lg transition-transform duration-200 hover:-translate-y-1 focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-emerald-500 sm:w-auto sm:min-w-72 " + (light ? "bg-white text-[#264e34] hover:bg-[#fff5dc]" : "bg-[#27844c] text-white hover:bg-[#1c6d3d]")}>
       {children}<ArrowRight aria-hidden="true" size={20} className="transition-transform group-hover:translate-x-1" />
     </a>
-  );
-}
-
-function Titulo({ tag, children, inverse = false }: { tag: string; children: ReactNode; inverse?: boolean }) {
-  return (
-    <div className="mx-auto mb-9 max-w-3xl text-center">
-      <span className={"mb-3 inline-block text-xs font-black uppercase tracking-[0.22em] " + (inverse ? "text-[#ffd78e]" : "text-[#a94834]")}>{tag}</span>
-      <h2 className={"font-display text-3xl font-black leading-tight sm:text-4xl " + (inverse ? "text-white" : "text-[#30342b]")}>{children}</h2>
-    </div>
   );
 }
 
@@ -189,7 +169,6 @@ function BarraStatusConversa({ clara, hora, bateria }: { clara: boolean; hora: s
 }
 
 function Index() {
-  const [faqAberta, setFaqAberta] = useState<number | null>(0);
   const [conversaAtual, setConversaAtual] = useState(0);
   const [carrosselPausado, setCarrosselPausado] = useState(false);
   const [interagindoComCarrossel, setInteragindoComCarrossel] = useState(false);
@@ -208,128 +187,106 @@ function Index() {
   }
 
   return (
-    <main className="min-h-screen overflow-hidden bg-[#fffaf1] text-[#30342b]">
-      <div className="bg-[#7e2630] px-4 py-2.5 text-center text-xs font-black tracking-wide text-white sm:text-sm">
-        ✦ Especial de Natal • Receitas para reunir quem você ama ✦
-      </div>
+    <main className="natal-site">
+      <div className="natal-top-bar">⌛ Oferta especial disponível por tempo limitado</div>
 
-      <header className="border-b border-[#f0e0c6] bg-[#fffaf1]">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 py-4">
-          <a href="#inicio" className="flex items-center gap-2 font-display text-base font-black text-[#7e2630] sm:text-xl" aria-label="200 Receitas de Natal, voltar ao início">
-            <span aria-hidden="true" className="text-2xl">✳</span> Receitas de Natal
-          </a>
-          <a href="#ofertas" className="rounded-full bg-[#7e2630] px-4 py-2 text-xs font-black text-white transition-colors hover:bg-[#5d1a22] sm:px-6 sm:text-sm">VER OFERTAS</a>
-        </div>
-      </header>
-
-      <section id="inicio" className="relative bg-[#fff5e5] px-5 pb-16 pt-12 md:pb-20 md:pt-20">
-        <div className="pointer-events-none absolute -left-16 top-6 h-56 w-56 rounded-full bg-[#ecd4b8] opacity-45 blur-3xl" />
-        <div className="pointer-events-none absolute -right-12 bottom-0 h-64 w-64 rounded-full bg-[#d9b88a] opacity-20 blur-3xl" />
-        <div className="relative mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[1fr_1.03fr]">
-          <div className="text-center lg:text-left">
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#e4c29b] bg-white px-4 py-2 text-xs font-black uppercase tracking-wide text-[#8a3e34]">
-              <Sparkles size={15} /> Edição Especial de Natal
-            </span>
-            <h1 className="mt-5 font-display text-4xl font-black leading-[1.13] text-[#4d2226] sm:text-5xl lg:text-[3.65rem]">
-              Sua ceia de Natal pode ser <span className="text-[#ac5035]">inesquecível.</span>
-            </h1>
-            <p className="mt-5 text-lg font-semibold leading-relaxed text-[#5e554c] sm:text-xl">
-              Descubra <strong className="text-[#8a2d37]">200 receitas de Natal</strong> deliciosas, práticas e tradicionais — com entradas, pratos principais, sobremesas e bebidas para encantar toda a família.
-            </p>
-            <div className="mx-auto mt-6 flex max-w-lg flex-wrap justify-center gap-2 lg:mx-0 lg:justify-start">
-              {["Ingredientes acessíveis", "Passo a passo simples", "Acesso digital"].map((texto) => (
-                <span key={texto} className="inline-flex items-center gap-1 rounded-full bg-white/90 px-3 py-1.5 text-xs font-bold text-[#586647]"><Check size={14} />{texto}</span>
-              ))}
-            </div>
-            <div className="mt-8 flex flex-col items-center gap-3 lg:items-start">
-              <Botao>QUERO MINHAS RECEITAS</Botao>
-              <p className="flex items-center gap-2 text-sm font-bold text-[#676054]"><LockKeyhole size={16} />Pagamento único • Acesso digital</p>
-            </div>
+      <div className="natal-container">
+        <header className="natal-cabecalho">
+          <h1>🎅 200 Receitas de Natal – A Grande Enciclopédia da Ceia Perfeita</h1>
+          <p className="natal-subtitulo">
+            Receitas deliciosas, práticas e tradicionais, incluindo drinks e bebidas, para encantar toda a família neste Natal 🎄✨
+          </p>
+          <div className="natal-tags">
+            <span>🎄 ESPECIAL NATAL</span>
+            <span>⭐ Oferta Especial</span>
           </div>
+          <p className="natal-acesso"><strong>⚡ Acesso imediato pelo WhatsApp após a confirmação do pagamento</strong></p>
 
-          <div className="relative mx-auto w-full max-w-xl">
-            <div className="overflow-hidden rounded-[2rem] border-[7px] border-white bg-[#e5c7a5] shadow-[0_24px_70px_rgba(66,30,24,0.2)]">
-              <img src={fotos.hero} alt="Mesa de Natal decorada e preparada para uma ceia especial" width={1400} height={900} fetchPriority="high" className="aspect-[5/4] w-full object-cover" />
-            </div>
-            <div className="absolute -bottom-8 -left-3 flex items-center gap-3 rounded-2xl border border-[#f1dfc6] bg-white p-3 shadow-xl sm:-left-8 sm:p-4">
-              <img src={ebook} alt="Capa do e-book 200 Receitas de Natal" width={88} height={100} className="h-20 w-16 rounded-lg object-cover sm:h-24 sm:w-20" />
-              <div><p className="font-display text-2xl font-black text-[#8a2d37]">200</p><p className="text-xs font-extrabold leading-tight text-[#635b52] sm:text-sm">receitas para<br />celebrar o Natal</p></div>
-            </div>
-            <div className="absolute -right-2 -top-5 rotate-6 rounded-xl bg-[#7e2630] px-4 py-3 font-black text-white shadow-xl sm:-right-5">
-              <Star size={17} className="mx-auto mb-1 fill-[#f6cd75] text-[#f6cd75]" /><span className="text-sm">ESPECIAL<br />DE NATAL</span>
-            </div>
+          <div className="natal-price-box">
+            <p>De <span className="natal-preco-antigo">R$ 36,00</span></p>
+            <div className="natal-preco-grande">R$ 16</div>
+            <p className="natal-pagamento">Pagamento Único</p>
+            <a href="#ofertas" className="natal-btn-cta">COMPRAR AGORA</a>
+            <p className="natal-seguranca">Compra Segura | Garantia de 7 Dias</p>
           </div>
-        </div>
-      </section>
+        </header>
 
-      <section className="bg-[#326746] px-5 py-7 text-white">
-        <div className="mx-auto grid max-w-5xl gap-5 text-center sm:grid-cols-3">
-          <div className="flex items-center justify-center gap-3"><BookOpen size={25} /><span className="font-black">200 receitas em um só lugar</span></div>
-          <div className="flex items-center justify-center gap-3"><UtensilsCrossed size={25} /><span className="font-black">Para todos os momentos da ceia</span></div>
-          <div className="flex items-center justify-center gap-3"><Heart size={25} /><span className="font-black">Feito para reunir a família</span></div>
-        </div>
-      </section>
+        <section className="natal-sessao" aria-labelledby="natal-vantagens">
+          <h2 className="natal-section-title" id="natal-vantagens">🌟 Vantagens do Produto</h2>
+          <ul className="natal-features">
+            {vantagensNatal.map((vantagem) => (
+              <li key={vantagem}>{vantagem}</li>
+            ))}
+          </ul>
+        </section>
 
-      <section className="px-5 py-16 sm:py-20" id="vantagens">
-        <Titulo tag="Tudo o que você precisa">Uma coleção completa para o seu Natal</Titulo>
-        <div className="mx-auto grid max-w-6xl gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {vantagens.map((texto, i) => (
-            <div key={texto} className="flex items-start gap-4 rounded-2xl border border-[#eee1d0] bg-white p-6 shadow-[0_7px_30px_rgba(77,44,28,0.045)]">
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#f9eee4] text-xl text-[#9c3e39]">{["✦","❖","✶","✧","✳","❀"][i]}</span>
-              <div><h3 className="font-black text-[#35382e]">{texto}</h3><p className="mt-1 text-sm leading-relaxed text-[#82766c]">Praticidade e inspiração para planejar a sua ceia.</p></div>
-            </div>
-          ))}
-        </div>
-      </section>
+        <section className="natal-sessao" aria-labelledby="natal-indispensavel">
+          <h2 className="natal-section-title" id="natal-indispensavel">🎁 Por Que Este Livro É Indispensável</h2>
+          <div className="natal-argumentos">
+            <h3>✨ Sabores de Natal em Cada Página</h3>
+            <p>Clássicos natalinos e novas ideias para surpreender toda a família e fazer sua ceia brilhar.</p>
+            <h3>🍴 Variedade Infinita</h3>
+            <p>Receitas com carnes, aves, sobremesas, versões leves e vegetarianas. Opções para todos os gostos e necessidades.</p>
+            <h3>💫 Feito com Amor e Tradição</h3>
+            <p>Cada receita foi criada para unir a família e deixar a ceia inesquecível, com aquele toque especial de Natal.</p>
+          </div>
+        </section>
 
-      <section className="bg-[#f6eadb] px-5 py-16 sm:py-20" id="receitas">
-        <Titulo tag="Uma prévia da coleção">Receitas para todos os gostos</Titulo>
-        <p className="mx-auto -mt-5 mb-9 max-w-2xl text-center text-[#75685d]">Do prato principal à sobremesa, encontre ideias para deixar cada momento mais saboroso.</p>
-        <div className="mx-auto grid max-w-6xl grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
-          {receitas.map((item) => (
-            <article key={item.nome} className="group overflow-hidden rounded-2xl border border-[#ead8bf] bg-white shadow-sm transition-transform duration-200 hover:-translate-y-1">
-              <div className="overflow-hidden bg-[#ead8bf]"><img src={item.imagem} alt={item.nome} loading="lazy" width={800} height={800} className="aspect-[1.12/1] w-full object-cover transition-transform duration-500 group-hover:scale-105" /></div>
-              <div className="p-3.5 sm:p-5"><span className="text-[10px] font-black uppercase tracking-widest text-[#ad584c] sm:text-xs">{item.categoria}</span><h3 className="mt-1 font-display text-base font-bold leading-snug text-[#332a28] sm:text-xl">{item.nome}</h3></div>
-            </article>
-          ))}
-        </div>
-        <div className="mt-10 text-center"><p className="mb-5 font-display text-xl font-black text-[#7e2630]">E muitas outras delícias esperando por você!</p><Botao>CONHECER AS OFERTAS</Botao></div>
-      </section>
+        <section className="natal-sessao" aria-labelledby="natal-receitas">
+          <h2 className="natal-section-title" id="natal-receitas">Veja Algumas das 200 Receitas de Natal:</h2>
+          <p className="natal-lead">200 Receitas Especiais para Transformar Seu Natal em uma Celebração Inesquecível!</p>
+          <div className="natal-recipe-grid">
+            {catalogoNatal.map(([nome, calorias]) => (
+              <article className="natal-recipe-card" key={nome}>
+                <h3>{nome}</h3>
+                <p>🎄 {calorias} calorias</p>
+              </article>
+            ))}
+          </div>
+          <p className="natal-mais">...e muito mais!</p>
+          <p className="natal-nota">Os valores calóricos reproduzem o material de referência; podem variar conforme os ingredientes e as porções.</p>
+        </section>
 
-      <section className="px-5 py-16 sm:py-20">
-        <div className="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-2">
-          <img src={fotos.detalhes} alt="Biscoitos natalinos preparados com especiarias e decoração festiva" width={1000} height={1000} loading="lazy" className="aspect-[4/3] w-full rounded-[2rem] object-cover shadow-xl lg:aspect-[5/4]" />
-          <div>
-            <span className="text-xs font-black uppercase tracking-[0.22em] text-[#9f4b3e]">Mais facilidade para você</span>
-            <h2 className="mt-3 font-display text-3xl font-black leading-tight text-[#4d2226] sm:text-4xl">Planeje a ceia com mais sabor e menos complicação.</h2>
-            <p className="mt-5 text-lg leading-relaxed text-[#6e6258]">Não importa se você está preparando sua primeira ceia ou quer renovar o cardápio: tenha uma variedade de ideias reunidas em um único e-book.</p>
-            <ul className="mt-6 space-y-4">
-              {[
-                ["Receitas que cabem na sua rotina", "Instruções práticas e fáceis de acompanhar."],
-                ["Variedade para surpreender", "Pratos, doces, bebidas e opções para compartilhar."],
-                ["Consulte quando quiser", "Acesse pelo celular, tablet ou computador."],
-              ].map(([titulo, descricao]) => (
-                <li key={titulo} className="flex gap-3"><span className="mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#e4f0e4] text-[#2e7a48]"><Check size={17} /></span><span><strong className="block text-[#3b4238]">{titulo}</strong><span className="text-sm text-[#766c62]">{descricao}</span></span></li>
+        <section className="natal-sessao" aria-labelledby="natal-bonus">
+          <h2 className="natal-section-title" id="natal-bonus">🎁 Compre Hoje e Receba Estes Bônus Grátis:</h2>
+          <div className="natal-argumentos">
+            <h3>🗓️ BÔNUS 1: Guia da Ceia Perfeita – Lista e Passo a Passo de Preparo</h3>
+            <p>Organize sua ceia do início ao fim! Um planejamento prático com listas, horários e etapas para deixar tudo pronto sem estresse e no tempo certo.</p>
+            <h3>🎀 BÔNUS 2: Guia de Decoração e Montagem da Mesa de Natal</h3>
+            <p>Aprenda a criar uma mesa natalina linda e acolhedora — com dicas de cores, arranjos e combinações simples que encantam qualquer convidado.</p>
+            <h3>🍗 BÔNUS 3: Mini Livro da "Ceia Econômica" – 10 Menus Prontos por Menos de R$150</h3>
+            <p>Monte jantares completos, deliciosos e acessíveis — cardápios testados e calculados para economizar sem abrir mão do sabor.</p>
+          </div>
+        </section>
+
+        <section className="natal-sessao" id="ofertas" aria-labelledby="natal-ofertas">
+          <h2 className="natal-section-title" id="natal-ofertas">🎄 Escolha Sua Oferta Especial de Natal</h2>
+          <article className="natal-offer-box">
+            <h3>200 Receitas de Natal</h3>
+            <ul className="natal-features">
+              {itensBasico.map((item) => <li key={item}>{item}</li>)}
+            </ul>
+            <p className="natal-preco-antigo">R$ 36,00</p>
+            <p className="natal-offer-price">R$ 16</p>
+            <a href={CHECKOUT_BASICO} className="natal-btn-cta">COMPRAR AGORA</a>
+          </article>
+          <article className="natal-offer-box natal-premium">
+            <h3>200 Receitas de Natal Edição PREMIUM</h3>
+            <ul className="natal-features">
+              {itensPremium.map((item) => <li key={item}>{item}</li>)}
+            </ul>
+            <p className="natal-bonus-tag">🎁 BÔNUS EXCLUSIVOS GRÁTIS</p>
+            <ul className="natal-features">
+              {["Guia da Ceia Perfeita", "Guia de Decoração", "Mini Livro da 'Ceia Econômica'", "Versão Imprimível"].map((item) => (
+                <li key={item}>{item}</li>
               ))}
             </ul>
-          </div>
-        </div>
-      </section>
-
-      <section className="bg-[#7e2630] px-5 py-16 sm:py-20">
-        <Titulo tag="Presentes especiais para sua ceia" inverse>Garanta também estes 3 bônus</Titulo>
-        <div className="mx-auto grid max-w-6xl gap-5 md:grid-cols-3">
-          {bonus.map((item, i) => (
-            <div key={item.titulo} className="relative rounded-2xl border border-[#f1d6b4]/60 bg-[#fff9ef] p-7 shadow-lg">
-              <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-[#f9e6ca] text-[#8f3434]"><Gift size={26} /></div>
-              <span className="text-xs font-black uppercase tracking-[0.18em] text-[#ad5b48]">Bônus 0{i + 1}</span>
-              <h3 className="mt-2 font-display text-xl font-bold text-[#4c2929]">{item.titulo}</h3>
-              <p className="mt-3 min-h-16 text-sm leading-relaxed text-[#74685d]">{item.descricao}</p>
-              <div className="mt-6 border-t border-[#eedfca] pt-4"><span className="text-sm text-[#8d8175] line-through">R$ {item.valor}</span><span className="ml-3 rounded-full bg-[#e0eedb] px-3 py-1 text-sm font-black text-[#266b3c]">GRÁTIS</span></div>
-            </div>
-          ))}
-        </div>
-      </section>
+            <p className="natal-preco-antigo">R$ 60,00</p>
+            <p className="natal-offer-price">R$ 27</p>
+            <a href={CHECKOUT_PREMIUM} className="natal-btn-cta">COMPRAR AGORA</a>
+          </article>
+        </section>
+      </div>
 
       <section id="conversas" className="bg-[#fff8ee] px-4 py-14 sm:py-20" aria-labelledby="titulo-conversas">
         <div className="mx-auto mb-10 max-w-3xl text-center">
@@ -543,54 +500,10 @@ function Index() {
         <div className="mt-10 text-center"><Botao>VER AS OFERTAS DE NATAL</Botao></div>
       </section>
 
-      <section id="ofertas" className="scroll-mt-4 bg-[#f2e4cf] px-5 py-16 sm:py-20">
-        <Titulo tag="Escolha a opção ideal para você">Seu Natal mais saboroso começa aqui</Titulo>
-        <div className="mx-auto grid max-w-4xl items-stretch gap-6 md:grid-cols-2">
-          <article className="flex flex-col rounded-3xl border border-[#dcc9aa] bg-white p-7 shadow-lg sm:p-8">
-            <span className="text-sm font-black uppercase tracking-widest text-[#8f4c41]">Oferta Básica</span>
-            <h3 className="mt-3 font-display text-2xl font-black text-[#4d2226]">200 Receitas de Natal</h3>
-            <p className="mt-3 text-sm text-[#76685e]">Toda a inspiração que você precisa em um único e-book.</p>
-            <ul className="my-6 space-y-3">
-              {["200 receitas completas", "Acesso vitalício", "Acesso digital após o pagamento", "Somente o livro principal", "Garantia de 7 dias"].map((v) => <li className="flex gap-2 text-sm font-bold text-[#47463e]" key={v}><Check size={18} className="shrink-0 text-[#2e8b52]" />{v}</li>)}
-            </ul>
-            <div className="mt-auto border-t border-[#f1e6d6] pt-6"><p className="text-sm text-[#8b7e72]">De <s>R$ 36,00</s> por</p><p className="my-2 font-display text-5xl font-black text-[#7e2630]">R$ 16<span className="text-xl">,00</span></p><p className="mb-5 text-xs text-[#8b7e72]">Pagamento único</p><Botao href={CHECKOUT_BASICO}>ESCOLHER BÁSICO</Botao></div>
-          </article>
 
-          <article className="relative flex flex-col rounded-3xl border-[3px] border-[#326746] bg-white p-7 shadow-[0_20px_60px_rgba(48,89,51,0.18)] sm:p-8">
-            <div className="absolute -top-4 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-[#326746] px-5 py-2 text-xs font-black tracking-wider text-white">★ OFERTA MAIS COMPLETA</div>
-            <span className="text-sm font-black uppercase tracking-widest text-[#36734c]">Edição Premium</span>
-            <h3 className="mt-3 font-display text-2xl font-black text-[#4d2226]">200 Receitas + Todos os Bônus</h3>
-            <p className="mt-3 text-sm text-[#76685e]">O e-book completo acompanhado de 3 guias extras.</p>
-            <ul className="my-6 space-y-3">
-              {["200 receitas completas", "Passo a passo detalhado", "3 bônus exclusivos", "Versão imprimível", "Acesso vitalício", "Garantia de 7 dias"].map((v) => <li className="flex gap-2 text-sm font-bold text-[#47463e]" key={v}><Check size={18} className="shrink-0 text-[#2e8b52]" />{v}</li>)}
-            </ul>
-            <div className="mt-auto border-t border-[#f1e6d6] pt-6"><p className="text-sm text-[#8b7e72]">De <s>R$ 60,00</s> por</p><p className="my-2 font-display text-5xl font-black text-[#267046]">R$ 27<span className="text-xl">,00</span></p><p className="mb-5 text-xs text-[#8b7e72]">Pagamento único</p><Botao href={CHECKOUT_PREMIUM}>QUERO A PREMIUM</Botao></div>
-          </article>
-        </div>
-        <p className="mt-8 flex flex-wrap items-center justify-center gap-2 text-center text-sm font-bold text-[#5f554a]"><ShieldCheck size={20} className="text-[#34764d]" />Garantia de 7 dias <span className="px-1">•</span><LockKeyhole size={17} />Compra segura</p>
-      </section>
-
-      <section className="px-5 py-16 sm:py-20">
-        <Titulo tag="Tire suas dúvidas">Perguntas frequentes</Titulo>
-        <div className="mx-auto max-w-3xl space-y-3">
-          {faq.map(([pergunta, resposta], i) => (
-            <div key={pergunta} className="overflow-hidden rounded-2xl border border-[#eadccb] bg-white">
-              <h3><button type="button" aria-expanded={faqAberta === i} aria-controls={"faq-" + i} onClick={() => setFaqAberta(faqAberta === i ? null : i)} className="flex w-full items-center justify-between gap-4 p-5 text-left font-extrabold text-[#4b352f]"><span>{pergunta}</span><ChevronDown size={20} className={"shrink-0 text-[#9e4b42] transition-transform " + (faqAberta === i ? "rotate-180" : "")} /></button></h3>
-              {faqAberta === i && <p id={"faq-" + i} className="px-5 pb-5 leading-relaxed text-[#74695e]">{resposta}</p>}
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section className="bg-[#326746] px-5 py-10 text-center text-white">
-        <h2 className="font-display text-2xl font-black sm:text-3xl">Comece a preparar um Natal cheio de sabor!</h2>
-        <p className="mx-auto mb-6 mt-3 max-w-lg text-sm text-[#e0eee0]">Escolha sua edição e tenha as receitas sempre à mão.</p>
-        <Botao light>VER MINHAS OFERTAS</Botao>
-      </section>
-
-      <footer className="bg-[#392b2a] px-5 py-8 text-center text-sm text-[#f7eadc]">
-        <p className="font-display text-lg font-black">✳ Receitas de Natal</p>
-        <p className="mt-2 opacity-80">© 2026 200 Receitas de Natal. Todos os direitos reservados.</p>
+      <footer className="natal-footer">
+        <p>© 2026 200 Receitas de Natal. Todos os direitos reservados.</p>
+        <p>Este site não é afiliado ao Facebook ou a qualquer entidade do Facebook.</p>
       </footer>
     </main>
   );
