@@ -2,15 +2,14 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
 import {
   ArrowRight,
+  ArrowLeft,
   Wifi,
   Video,
   Smile,
   Signal,
   Paperclip,
   Mic,
-  ChevronLeft,
   Camera,
-  BatteryFull,
   BookOpen,
   Check,
   ChevronDown,
@@ -290,66 +289,71 @@ function Index() {
             Veja como seria compartilhar suas receitas de Natal 💬
           </h2>
           <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-[#74685f] sm:text-base">
-            Exemplos de conversas com fotos de pratos natalinos e dúvidas sobre o e-book.
+            Exemplos visuais de conversas sobre as receitas, apresentados como capturas de tela de celular.
           </p>
           <p className="mx-auto mt-4 max-w-2xl rounded-xl border border-[#e5cbab] bg-[#fff0dc] px-5 py-3 text-sm font-semibold leading-relaxed text-[#74523e]">
-            <strong>Conversas simuladas:</strong> todas as fotos, pessoas, nomes, mensagens e indicações de status abaixo são ilustrativos. Não são depoimentos de clientes reais.
+            <strong>Conversas ilustrativas:</strong> os nomes, as fotografias, as mensagens e o status online são fictícios. Não são prints nem depoimentos de clientes reais.
           </p>
         </div>
-
-        <div className="mx-auto grid max-w-5xl items-start gap-7 md:grid-cols-2 lg:gap-10">
+        <div className="mx-auto grid max-w-[1080px] grid-cols-1 items-start gap-7 md:grid-cols-2 lg:gap-9">
           {conversasExemplo.map((conversa) => (
-            <article key={conversa.nome} aria-label={"Exemplo fictício de conversa com " + conversa.nome} className="mx-auto w-full max-w-[490px] overflow-hidden rounded-[14px] border border-[#d5dbd7] bg-[#efeae2] shadow-[0_20px_50px_rgba(32,44,38,0.17)]">
-              <div className="flex h-7 items-center justify-between bg-[#075e54] px-4 text-[11px] font-semibold text-white">
+            <article
+              key={conversa.nome}
+              aria-label={"Print ilustrativo de uma conversa com " + conversa.nome}
+              className="mx-auto w-full max-w-[510px] overflow-hidden bg-[#efeae2] shadow-[0_14px_38px_rgba(39,50,39,0.14)] ring-1 ring-[#e0dcd7]"
+            >
+              {/* Barra de sistema do print: apenas elementos visuais, sem funcionalidade. */}
+              <div className="flex h-[35px] items-center justify-between bg-[#075e54] px-[13px] text-[15px] font-medium leading-none text-white">
                 <span>14:27</span>
-                <span className="flex items-center gap-1.5" aria-hidden="true">
-                  <Signal size={12} strokeWidth={3} />
-                  <Wifi size={14} strokeWidth={3} />
-                  <BatteryFull size={19} />
-                  <span>87%</span>
+                <span className="flex items-center gap-[5px]" aria-hidden="true">
+                  <Signal size={14} strokeWidth={2.7} />
+                  <Wifi size={16} strokeWidth={2.7} />
+                  <span className="relative flex h-[13px] w-[24px] items-center rounded-[3px] border-[1.5px] border-white p-[1.5px] after:absolute after:-right-[4px] after:top-[3px] after:h-[5px] after:w-[2px] after:rounded-sm after:bg-white">
+                    <span className="h-full w-[87%] rounded-[1px] bg-white" />
+                  </span>
+                  <span className="ml-[2px]">87%</span>
                 </span>
               </div>
-
-              <div className="flex h-[72px] items-center gap-2 bg-[#075e54] px-2.5 text-white sm:px-3">
-                <ChevronLeft size={27} className="shrink-0" aria-hidden="true" />
+              {/* Cabeçalho no mesmo plano do print, sem bordas ou moldura de aplicativo. */}
+              <div className="flex h-[70px] items-center gap-2 bg-[#075e54] px-[11px] text-white">
+                <ArrowLeft size={25} strokeWidth={2.5} className="shrink-0" aria-hidden="true" />
                 <img
                   src={conversa.foto}
-                  alt={"Foto de perfil de " + conversa.nome}
+                  alt={"Foto do contato ilustrativo " + conversa.nome}
                   width={52}
                   height={52}
                   loading="lazy"
-                  className="h-12 w-12 shrink-0 rounded-full object-cover"
+                  className="h-[51px] w-[51px] shrink-0 rounded-full object-cover"
                 />
-                <div className="min-w-0 flex-1 pl-1">
-                  <p className="truncate text-[17px] font-semibold leading-snug">{conversa.nome}</p>
-                  <p className="text-[13px] leading-snug text-[#dcefe9]">online</p>
+                <div className="min-w-0 flex-1 pl-[3px]">
+                  <p className="truncate text-[18px] font-semibold leading-[1.22]">{conversa.nome}</p>
+                  <p className="mt-[2px] text-[14px] leading-none text-[#e7f4f1]">online</p>
                 </div>
-                <div className="ml-auto flex items-center gap-4 pr-1 text-[#f2faf8]" aria-hidden="true">
-                  <Video size={23} fill="currentColor" strokeWidth={1.5} />
-                  <Phone size={22} fill="currentColor" strokeWidth={1.5} />
-                  <MoreVertical size={22} />
+                <div className="flex shrink-0 items-center gap-[16px] pr-[2px] text-[#f5faf9]" aria-hidden="true">
+                  <Video size={22} fill="currentColor" strokeWidth={1.6} />
+                  <Phone size={22} fill="currentColor" strokeWidth={1.4} />
+                  <MoreVertical size={22} strokeWidth={2.8} />
                 </div>
               </div>
 
               <div
-                className="flex flex-col gap-[6px] px-3 pb-5 pt-3 sm:px-4"
+                className="flex flex-col gap-[6px] px-[12px] pb-[10px] pt-[7px]"
                 style={{
-                  backgroundColor: "#efeae2",
-                  backgroundImage: "radial-gradient(#ded6cc 0.8px, transparent 0.8px)",
-                  backgroundSize: "23px 23px",
+                  backgroundColor: "#eeeae4",
+                  backgroundImage: "radial-gradient(ellipse at 18% 13%, rgba(255,255,255,.38), transparent 63%), radial-gradient(ellipse at 92% 86%, rgba(218,211,201,.28), transparent 66%)",
                 }}
               >
-                <div className="w-[88%] self-start rounded-[13px] rounded-tl-sm bg-white p-[5px] shadow-[0_1px_2px_rgba(0,0,0,0.1)]">
-                  <div className="relative overflow-hidden rounded-[9px]">
+                <div className="w-[76%] self-start rounded-[10px] rounded-tl-[4px] bg-white p-[4px] shadow-[0_1px_1.5px_rgba(0,0,0,0.14)]">
+                  <div className="relative overflow-hidden rounded-[6px]">
                     <img
                       src={conversa.imagemPrato}
-                      alt={conversa.nome + " segurando " + conversa.prato.toLowerCase()}
+                      alt={conversa.nome + " com " + conversa.prato.toLowerCase()}
                       width={450}
-                      height={450}
+                      height={525}
                       loading="lazy"
-                      className="aspect-square w-full object-cover"
+                      className="aspect-[5/6] w-full object-cover object-center"
                     />
-                    <span className="absolute bottom-1 right-2 rounded-md bg-black/25 px-1.5 py-0.5 text-[11px] font-medium text-white">
+                    <span className="absolute bottom-[5px] right-[7px] rounded-[2px] bg-black/20 px-[4px] text-[11px] leading-[17px] text-white">
                       {conversa.mensagens[0].horario}
                     </span>
                   </div>
@@ -358,39 +362,40 @@ function Index() {
                 {conversa.mensagens.map((mensagem, i) => (
                   <div
                     key={i}
-                    className={"relative max-w-[92%] px-3 pb-2 pt-2 shadow-[0_1px_2px_rgba(0,0,0,0.09)] " + (mensagem.tipo === "enviada"
-                      ? "self-end rounded-[10px] rounded-tr-sm bg-[#dcf8c6]"
-                      : "self-start rounded-[10px] rounded-tl-sm bg-white")}
+                    className={"relative max-w-[88%] px-[11px] pb-[5px] pt-[6px] shadow-[0_1px_1.5px_rgba(0,0,0,0.11)] " +
+                      (mensagem.tipo === "enviada"
+                        ? "self-end rounded-[10px] rounded-tr-[3px] bg-[#dcf8c6]"
+                        : "self-start rounded-[10px] rounded-tl-[3px] bg-white")}
                   >
-                    <p className="whitespace-pre-wrap break-words text-[15px] leading-[1.42] text-[#1e2923]">
+                    <p className="whitespace-pre-wrap break-words text-[15px] leading-[1.38] text-[#202c25]">
                       {mensagem.texto}
                     </p>
-                    <div className="mt-[2px] flex items-center justify-end gap-1 pl-5 text-[10px] text-[#89928b]">
+                    <div className="mt-[1px] flex items-center justify-end gap-[2px] pl-[26px] text-[10px] leading-[13px] text-[#838a84]">
                       <span>{mensagem.horario}</span>
-                      {mensagem.tipo === "enviada" && <CheckCheck size={15} className="text-[#53a0bc]" aria-hidden="true" />}
+                      {mensagem.tipo === "enviada" && <CheckCheck size={14} strokeWidth={2.2} className="text-[#4fa2bd]" aria-hidden="true" />}
                     </div>
                   </div>
                 ))}
               </div>
 
-              <div className="flex items-center gap-2 bg-[#efeae2] px-2 pb-3 pt-2 text-[#747c78]" aria-hidden="true">
-                <div className="flex h-11 flex-1 items-center gap-2 rounded-full bg-white px-3 shadow-sm">
-                  <Smile size={23} className="shrink-0" />
-                  <span className="flex-1 text-[15px] text-[#939a95]">Mensagem</span>
-                  <Paperclip size={20} className="shrink-0" />
-                  <Camera size={22} className="shrink-0" />
+              {/* Campo de mensagem e botão de áudio são parte do print, não controles do site. */}
+              <div className="flex h-[67px] items-center gap-[8px] bg-[#eeeae4] px-[8px] pb-[8px] pt-[4px]" aria-hidden="true">
+                <div className="flex h-[52px] min-w-0 flex-1 items-center gap-[10px] rounded-full bg-white px-[12px] shadow-[0_1px_2px_rgba(0,0,0,0.06)]">
+                  <Smile size={25} strokeWidth={2.1} className="shrink-0 text-[#777e7c]" />
+                  <span className="min-w-0 flex-1 truncate text-[17px] text-[#898e8d]">Mensagem</span>
+                  <Paperclip size={23} strokeWidth={2.1} className="shrink-0 rotate-[-35deg] text-[#737d7b]" />
+                  <Camera size={24} strokeWidth={2.1} className="shrink-0 text-[#737d7b]" />
                 </div>
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#008778] text-white shadow-sm">
-                  <Mic size={23} />
-                </span>
+                <div className="flex h-[55px] w-[55px] shrink-0 items-center justify-center rounded-full bg-[#008778] text-white shadow-[0_2px_4px_rgba(0,0,0,0.09)]">
+                  <Mic size={27} strokeWidth={2.4} />
+                </div>
               </div>
             </article>
           ))}
         </div>
-
         <div className="mt-10 text-center"><Botao>VER AS OFERTAS DE NATAL</Botao></div>
       </section>
-      
+
       <section id="ofertas" className="scroll-mt-4 bg-[#f2e4cf] px-5 py-16 sm:py-20">
         <Titulo tag="Escolha a opção ideal para você">Seu Natal mais saboroso começa aqui</Titulo>
         <div className="mx-auto grid max-w-4xl items-stretch gap-6 md:grid-cols-2">
