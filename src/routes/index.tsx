@@ -155,7 +155,7 @@ function Titulo({ tag, children, inverse = false }: { tag: string; children: Rea
 function BarraStatusConversa({ clara, hora, bateria }: { clara: boolean; hora: string; bateria: number }) {
   return (
     <div
-      className={"flex h-[28px] items-center justify-between px-[13px] font-sans leading-none " +
+      className={"flex h-[28px] items-center justify-between px-[13px] leading-none " +
         (clara ? "bg-[#f8f8f8] text-[#202425]" : "bg-[#075e54] text-white")}
       aria-hidden="true"
     >
