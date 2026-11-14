@@ -446,3 +446,141 @@
 @media (prefers-reduced-motion: reduce) {
   .natal-btn-cta { transition: none; }
 }
+
+
+/* Redesenho da página de vendas natalina — 2026-11 */
+.holiday-site{background:#fffdf8;color:#20362c;overflow-x:clip}
+.holiday-site .holiday-shell{max-width:1150px;padding-left:24px;padding-right:24px;margin-left:auto;margin-right:auto}
+.holiday-ribbon{display:flex;justify-content:center;gap:20px;align-items:center;flex-wrap:wrap;padding:12px 20px;background:#8f212b;color:#fffaf0;text-align:center;font-family:Nunito,sans-serif;font-size:13px;letter-spacing:.035em}
+.holiday-ribbon strong{font-weight:900;letter-spacing:.11em}
+.holiday-hero{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:46px;min-height:625px;padding-top:70px;padding-bottom:70px;position:relative}
+.holiday-hero:before{content:"";position:absolute;z-index:0;width:420px;height:420px;right:-240px;top:-110px;border-radius:50%;background:#fff0db;filter:blur(20px);pointer-events:none}
+.holiday-hero-copy,.holiday-visual{position:relative;z-index:1}
+.holiday-hero-copy .holiday-eyebrow{display:inline-flex;color:#a13335;font-size:12px;font-weight:900;letter-spacing:.14em;line-height:1.5;margin-bottom:19px}
+.holiday-hero-copy h1{font-family:"Playfair Display",Georgia,serif;font-size:clamp(40px,4.5vw,64px);letter-spacing:-.035em;font-weight:900;line-height:1.11;color:#163e2d;margin:0 0 23px}
+.holiday-hero-copy h1 em,.holiday-heading h2 em{font-style:normal;color:#b7333d}
+.holiday-hero-copy>p{color:#5c6259;line-height:1.8;font-size:17px;max-width:540px;margin-bottom:24px}
+.holiday-chips{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:29px}
+.holiday-chips span{display:inline-flex;background:#eef5ec;border:1px solid #d6e8d7;color:#27583b;border-radius:999px;padding:7px 12px;font-weight:800;font-size:12px}
+.holiday-action{display:inline-flex;justify-content:center;align-items:center;gap:11px;background:#2b8e4b;border:2px solid #2b8e4b;border-radius:13px;padding:16px 26px;min-height:56px;text-decoration:none;color:#fff!important;font:900 15px/1.4 Nunito,sans-serif;text-align:center;box-shadow:0 10px 22px rgba(31,113,63,.17);transition:background-color .2s,transform .2s,box-shadow .2s}
+.holiday-action:hover{background:#1e6f3c;border-color:#1e6f3c;transform:translateY(-2px);box-shadow:0 14px 25px rgba(31,113,63,.22)}
+.holiday-action:focus-visible{outline:3px solid #163e2d;outline-offset:4px}
+.holiday-hero-copy>.holiday-action{max-width:365px;width:100%}
+.holiday-hero-copy>small{display:block;margin-top:14px;color:#536458;font-size:13px}
+.holiday-hero-copy>small strong{color:#1c6641}
+.holiday-visual{display:flex;align-items:center;justify-content:center;min-height:485px}
+.holiday-visual:before{content:"";position:absolute;width:420px;height:420px;left:50%;top:50%;transform:translate(-50%,-50%);background:#f3e5d2;border-radius:49% 51% 43% 57%;z-index:-1}
+.holiday-visual-main{width:75%;height:460px;border:9px solid white;border-radius:22px;overflow:hidden;box-shadow:0 25px 55px rgba(37,37,20,.22);transform:rotate(-5deg)}
+.holiday-visual-main img{width:100%;height:100%;object-fit:cover}
+.holiday-visual-overlap{position:absolute;width:42%;height:195px;bottom:1%;right:0;border:8px solid white;border-radius:17px;overflow:hidden;box-shadow:0 18px 40px rgba(22,46,31,.2);transform:rotate(7deg)}
+.holiday-visual-overlap img{width:100%;height:100%;object-fit:cover}
+.holiday-visual-tag{position:absolute;top:5%;right:0;background:#a52b34;color:white;border-radius:999px;padding:11px 17px;font-weight:900;box-shadow:0 10px 23px #61262b3b;transform:rotate(5deg)}
+.holiday-highlights-bg{background:#174c34;color:white}
+.holiday-highlights{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;padding-top:22px;padding-bottom:22px}
+.holiday-highlights>div{display:flex;gap:15px;align-items:center;justify-content:center}
+.holiday-highlights>div>span{font-size:33px}
+.holiday-highlights p{display:flex;flex-direction:column;margin:0;line-height:1.45}
+.holiday-highlights b{font-size:15px;color:white}
+.holiday-highlights small{font-size:12px;color:#d3e9da}
+.holiday-section{padding-top:88px!important;padding-bottom:88px!important;scroll-margin-top:16px}
+.holiday-tinted{background:#f9f2e9}
+.holiday-heading{text-align:center;max-width:710px;margin:0 auto 42px}
+.holiday-heading>span{display:block;margin-bottom:12px;color:#b13b42;font-size:12px;font-weight:900;letter-spacing:.16em}
+.holiday-heading h2{color:#1b3f2f;font-family:"Playfair Display",Georgia,serif;font-size:clamp(31px,3.7vw,45px);line-height:1.18;font-weight:900;letter-spacing:-.02em;margin:0 0 17px}
+.holiday-heading p{color:#697168;font-size:16px;line-height:1.65}
+.holiday-gallery{display:grid;grid-template-columns:1.12fr 1fr;grid-template-rows:190px 190px;gap:18px}
+.holiday-gallery figure{position:relative;min-width:0;margin:0;border-radius:20px;overflow:hidden;background:#e5ddcf;box-shadow:0 14px 30px rgba(33,44,33,.1)}
+.holiday-gallery .holiday-gallery-large{grid-row:span 2}
+.holiday-gallery img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.holiday-gallery figure:hover img{transform:scale(1.04)}
+.holiday-gallery figcaption{position:absolute;left:0;right:0;bottom:0;padding:21px 25px;color:white;background:linear-gradient(transparent,rgba(20,37,24,.84));font-weight:900;font-size:17px}
+.holiday-center{text-align:center;margin-top:36px}
+.holiday-recipe-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;max-width:970px;margin:0 auto}
+.holiday-recipe{display:flex;align-items:center;gap:16px;padding:17px 22px;border:1px solid #e6ddcf;border-radius:12px;background:#fffefa;box-shadow:0 4px 12px rgba(46,43,27,.03)}
+.holiday-recipe>span{font-size:12px;font-weight:900;color:#b13b42}
+.holiday-recipe h3{flex:1;margin:0;font-size:15px;line-height:1.45;font-weight:900;color:#314a3b}
+.holiday-recipe b{font-size:13px;color:#bd8c52}
+.holiday-more{text-align:center;color:#9b343b;font-weight:900;margin-top:25px}
+.holiday-three-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.holiday-three-cols article{background:white;border:1px solid #e5e9df;border-radius:20px;padding:29px;box-shadow:0 12px 32px rgba(31,51,31,.055);text-align:left}
+.holiday-three-cols article>span{color:#b23b43;font-size:16px;font-weight:900}
+.holiday-three-cols h3{color:#1c402e;font-size:21px;line-height:1.3;font-weight:900;margin-top:15px;margin-bottom:12px}
+.holiday-three-cols p{color:#697068;font-size:14px;line-height:1.7}
+.holiday-bonus-grid article{background:#fffefa;border-color:#eedbc0}
+.holiday-bonus-grid article>div{font-size:36px;margin-bottom:15px}
+.holiday-bonus-grid article>small{color:#af3940;font-size:11px;font-weight:900;letter-spacing:.12em}
+.holiday-offers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:24px;max-width:970px;margin:0 auto}
+.holiday-offer{display:flex;flex-direction:column;position:relative;background:white;border:2px solid #e0e6de;border-radius:22px;padding:34px;box-shadow:0 15px 40px rgba(20,49,30,.075);overflow:hidden}
+.holiday-offer.holiday-featured{border-color:#2c8f51;background:#fbfffb;box-shadow:0 19px 45px rgba(20,98,49,.16)}
+.holiday-featured-label{position:absolute;top:0;right:0;background:#277b42;color:white;border-radius:0 0 0 12px;padding:11px 18px;font-size:11px;font-weight:900;letter-spacing:.06em}
+.holiday-offer-heading small{font-size:11px;color:#b63a43;font-weight:900;letter-spacing:.13em}
+.holiday-offer-heading h3{font-family:"Playfair Display",Georgia,serif;font-size:28px;font-weight:900;line-height:1.2;margin:12px 0;color:#1c422e}
+.holiday-offer-heading p{color:#6e736b;font-size:14px;line-height:1.5;margin-bottom:24px}
+.holiday-offer ul{display:flex;flex-direction:column;gap:11px;margin:0;padding:0;list-style:none;flex:1}
+.holiday-offer li{display:flex;align-items:flex-start;gap:10px;color:#4f5d52;font-size:14px;line-height:1.5}
+.holiday-offer li span{flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:#e1f3e4;color:#288a49;font-size:13px;font-weight:900}
+.holiday-price{border-top:1px solid #e9eee8;margin-top:25px;padding-top:24px;display:flex;flex-direction:column;gap:4px}
+.holiday-price small{font-size:14px;color:#747d73}
+.holiday-price strong{font-weight:900;color:#1e793f;font-size:47px;letter-spacing:-.05em;line-height:1.1}
+.holiday-price>span{font-size:13px;color:#6b7368}
+.holiday-offer .holiday-action{width:100%;margin-top:24px}
+.holiday-offer-caption{color:#767e74;font-size:12px;max-width:720px;margin:24px auto 0;text-align:center;line-height:1.5}
+.holiday-guarantee-bg{background:#173d2d;color:white}
+.holiday-guarantee{padding-top:45px;padding-bottom:45px;display:flex;align-items:center;gap:30px}
+.holiday-guarantee-stamp{display:flex;flex-shrink:0;flex-direction:column;justify-content:center;align-items:center;width:116px;height:116px;border:4px double #f4de9b;color:#ffe1a3;border-radius:50%;font-size:58px;line-height:.93;font-weight:900}
+.holiday-guarantee-stamp small{font-size:16px;letter-spacing:.1em}
+.holiday-guarantee>div:nth-child(2){flex:1}
+.holiday-guarantee>div:nth-child(2)>span{color:#c7d9c6;font-size:11px;font-weight:900;letter-spacing:.12em}
+.holiday-guarantee h2{font-family:"Playfair Display",Georgia,serif;font-size:35px;line-height:1.2;margin:7px 0}
+.holiday-guarantee p{color:#e2eade;font-size:14px;line-height:1.5;max-width:550px}
+.holiday-light{background:white!important;border-color:white!important;color:#1b5735!important;box-shadow:none}
+.holiday-light:hover{background:#f8edda!important}
+.holiday-faq{max-width:880px!important}
+.holiday-faq details{border-bottom:1px solid #e3e7df;padding:0;margin:0}
+.holiday-faq summary{position:relative;list-style:none;cursor:pointer;padding:21px 37px 21px 5px;font-weight:900;color:#284c35;font-size:16px}
+.holiday-faq summary::-webkit-details-marker{display:none}
+.holiday-faq summary:after{content:"+";position:absolute;right:10px;top:17px;color:#ae323b;font-size:25px}
+.holiday-faq details[open] summary:after{content:"−"}
+.holiday-faq details p{color:#687568;font-size:15px;line-height:1.7;padding:0 25px 19px 5px}
+.holiday-site .natal-footer{margin-top:0;background:#112e23;padding:30px 20px;font-size:12px}
+@media(max-width:850px){
+  .holiday-hero{grid-template-columns:1fr 1fr;gap:20px}
+  .holiday-visual-main{height:350px}.holiday-visual{min-height:360px}
+  .holiday-visual:before{width:320px;height:320px}
+  .holiday-visual-overlap{height:150px}
+  .holiday-guarantee{flex-wrap:wrap}
+}
+@media(max-width:640px){
+  .holiday-site .holiday-shell{padding-left:19px;padding-right:19px}
+  .holiday-ribbon{gap:3px;font-size:11px;flex-direction:column}
+  .holiday-hero{display:flex;flex-direction:column;gap:22px;text-align:center;min-height:0;padding-top:40px;padding-bottom:45px}
+  .holiday-hero-copy h1{font-size:39px;line-height:1.1}
+  .holiday-hero-copy>p{font-size:15px;line-height:1.7}
+  .holiday-chips{justify-content:center}
+  .holiday-visual{width:100%;min-height:335px}
+  .holiday-visual-main{width:70%;height:320px}
+  .holiday-visual-overlap{width:39%;height:130px;right:4%}
+  .holiday-visual-tag{right:2%;font-size:11px}
+  .holiday-visual:before{width:295px;height:295px}
+  .holiday-highlights{grid-template-columns:1fr;gap:15px;max-width:360px;padding-top:23px;padding-bottom:23px}
+  .holiday-highlights>div{justify-content:flex-start}
+  .holiday-highlights>div>span{width:44px;text-align:center}
+  .holiday-section{padding-top:59px!important;padding-bottom:59px!important}
+  .holiday-heading{margin-bottom:27px}.holiday-heading h2{font-size:33px}.holiday-heading p{font-size:14px}
+  .holiday-gallery{grid-template-columns:1fr 1fr;grid-template-rows:240px 150px;gap:10px}
+  .holiday-gallery .holiday-gallery-large{grid-column:span 2;grid-row:auto}
+  .holiday-gallery figcaption{padding:19px 11px 12px;font-size:13px}
+  .holiday-recipe-grid{grid-template-columns:1fr}
+  .holiday-recipe{padding:15px 17px}
+  .holiday-three-cols,.holiday-offers{grid-template-columns:1fr;gap:16px}
+  .holiday-three-cols article{padding:25px}
+  .holiday-offer{padding:29px 23px}
+  .holiday-featured-label{font-size:10px;padding:9px}
+  .holiday-guarantee{text-align:center;justify-content:center;gap:17px}
+  .holiday-guarantee>div:nth-child(2){flex-basis:100%}
+  .holiday-guarantee h2{font-size:31px}
+  .holiday-guarantee .holiday-action{width:100%}
+  .holiday-action{font-size:13px;padding:14px 17px;width:100%}
+  .holiday-faq summary{font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){.holiday-action,.holiday-gallery img{transition:none}}
