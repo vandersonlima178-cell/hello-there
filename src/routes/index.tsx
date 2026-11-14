@@ -119,7 +119,7 @@ const itensPremium = [
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "200 Receitas de Natal | Sua Ceia Especial" },
+      { title: "200 Receitas de Natal | A Grande Enciclopédia da Ceia Perfeita" },
       { name: "description", content: "Prepare uma ceia inesquecível com 200 receitas natalinas. Conheça as receitas, os bônus e as ofertas do e-book." },
       { property: "og:title", content: "200 Receitas de Natal – A Ceia Perfeita" },
       { property: "og:description", content: "Pratos, sobremesas e bebidas para transformar sua ceia de Natal." },
@@ -189,62 +189,57 @@ function Index() {
   }
 
   return (
-    <main className="natal-site holiday-site">
+    <main className="natal-site ref-site">
 
-      <div className="holiday-ribbon"><strong>🎄 ESPECIAL DE NATAL</strong><span>Receitas para criar momentos inesquecíveis</span></div>
-      <header className="holiday-hero holiday-shell">
-        <div className="holiday-hero-copy">
-          <span className="holiday-eyebrow">✦ RECEITAS PARA UMA CEIA ENCANTADORA</span>
-          <h1>Prepare uma <em>ceia inesquecível</em> com 200 receitas de Natal!</h1>
-          <p>Receitas doces e salgadas com passo a passo simples para você preparar pratos especiais, surpreender sua família e aproveitar cada momento do Natal.</p>
-          <div className="holiday-chips"><span>✓ Receitas variadas</span><span>✓ Ingredientes acessíveis</span><span>✓ Conteúdo digital</span></div>
-          <a href="#ofertas" className="holiday-action">QUERO MINHAS RECEITAS <ArrowRight size={20} /></a>
-          <small>Ofertas a partir de <strong>R$ 14,99</strong> • Pagamento único</small>
-        </div>
-        <div className="holiday-visual">
-          <div className="holiday-visual-main"><img src={capaNatal} alt="Apresentação do e-book de receitas de Natal" /></div>
-          <div className="holiday-visual-overlap"><img src={docesNatal} alt="Sobremesa natalina" /></div>
-          <span className="holiday-visual-tag">🎁 Especial de Natal</span>
+
+      <div className="ref-banner">⌛ Oferta especial disponível por tempo limitado</div>
+      <header className="ref-hero">
+        <div className="ref-hero-inner">
+          <h1 className="ref-main-title">🎅 <span className="ref-gradient-text">200 Receitas de Natal — A Grande Enciclopédia da Ceia Perfeita</span></h1>
+          <p className="ref-subtitle">Receitas deliciosas, práticas e tradicionais, incluindo drinks e bebidas, para encantar toda a família neste Natal 🎄✨</p>
+          <div className="ref-promo-card" role="img" aria-label="200 receitas para sua ceia de Natal, com uma mesa natalina e imagem do e-book">
+            <img src={ceiaNatal} alt="" aria-hidden="true" />
+            <div className="ref-promo-shade" aria-hidden="true"></div>
+            <div className="ref-promo-words">
+              <strong>200</strong>
+              <span>RECEITAS PARA SUA</span>
+              <em>CEIA DE NATAL</em>
+              <small>Sabores especiais para celebrar com a família</small>
+            </div>
+            <div className="ref-promo-ebook" aria-hidden="true"><img src={capaNatal} alt="" /></div>
+          </div>
+          <div className="ref-hero-pill">⭐ Oferta Especial de Natal</div>
+          <p className="ref-was">De <s>R$ 27,99</s> → Agora por apenas</p>
+          <strong className="ref-hero-price">R$ 14,99</strong>
+          <a className="ref-gradient-btn" href="#ofertas">🎄 SIM, QUERO TER UMA CEIA DE NATAL PERFEITA</a>
+          <p className="ref-hero-note">⚡ Material digital para consultar sempre que precisar</p>
         </div>
       </header>
-      <div className="holiday-highlights-bg"><div className="holiday-highlights holiday-shell">
-        <div><span>📖</span><p><b>200 receitas</b><small>Um cardápio completo</small></p></div>
-        <div><span>🍰</span><p><b>Doces e salgados</b><small>Para diferentes gostos</small></p></div>
-        <div><span>📱</span><p><b>Acesso digital</b><small>Consulte onde quiser</small></p></div>
-      </div></div>
-      <section className="holiday-section holiday-shell" id="por-dentro">
-        <div className="holiday-heading"><span>CONHEÇA O MATERIAL</span><h2>Uma coleção de receitas para um Natal <em>cheio de sabor</em></h2><p>Veja as inspirações que vão ajudar você a montar sua ceia em um só lugar.</p></div>
-        <div className="holiday-gallery">
-          <figure className="holiday-gallery-large"><img src={ceiaNatal} alt="Pratos para a ceia de Natal" loading="lazy" /><figcaption>Pratos para a ceia</figcaption></figure>
-          <figure><img src={docesNatal} alt="Doces de Natal" loading="lazy" /><figcaption>Sobremesas irresistíveis</figcaption></figure>
-          <figure><img src={capaNatal} alt="Apresentação do e-book" loading="lazy" /><figcaption>Material digital</figcaption></figure>
-        </div>
-        <div className="holiday-center"><a href="#ofertas" className="holiday-action">VER AS OFERTAS <ArrowRight size={18} /></a></div>
-      </section>
-      <section className="holiday-section holiday-tinted">
-        <div className="holiday-shell">
-          <div className="holiday-heading"><span>UM NATAL PARA TODOS OS GOSTOS</span><h2>Da entrada à <em>sobremesa</em></h2><p>Algumas receitas que fazem parte dessa seleção especial:</p></div>
-          <div className="holiday-recipe-grid">{catalogoNatal.slice(0, 8).map(([nome], i) => (
-            <article className="holiday-recipe" key={nome}><span>{String(i + 1).padStart(2, "0")}</span><h3>{nome}</h3><b aria-hidden="true">✦</b></article>
-          ))}</div>
-          <p className="holiday-more">E muitas outras ideias para a sua ceia!</p>
+      <section className="ref-section ref-advantages" aria-labelledby="ref-advantages-title">
+        <div className="ref-shell">
+          <h2 id="ref-advantages-title" className="ref-title ref-gradient-text">🍁 Vantagens do Produto</h2>
+          <ul className="ref-advantages-list">
+            {vantagensNatal.map((vantagem,indice) => <li key={vantagem}><span className="ref-round-icon">{["🎄","🍗","✨","⌛","👩‍🍳","🛒"][indice]}</span><span className="ref-tick">✓</span>{vantagem.replace(/^[^\p{L}\p{N}]+/u,"")}</li>)}
+          </ul>
         </div>
       </section>
-      <section className="holiday-section holiday-shell">
-        <div className="holiday-heading"><span>FEITO PARA FACILITAR</span><h2>Menos dúvidas, mais <em>bons momentos</em></h2></div>
-        <div className="holiday-three-cols">
-          <article><span>01</span><h3>Receitas variadas</h3><p>Opções para entradas, pratos principais, acompanhamentos, bebidas e sobremesas.</p></article>
-          <article><span>02</span><h3>Preparo descomplicado</h3><p>Orientações práticas e ingredientes que você encontra com facilidade.</p></article>
-          <article><span>03</span><h3>Mais praticidade</h3><p>O material em formato digital para consultar enquanto prepara o cardápio.</p></article>
+      <section className="ref-section ref-why" aria-labelledby="ref-why-title">
+        <div className="ref-shell">
+          <h2 id="ref-why-title" className="ref-title ref-red">🎁 Por Que Este Livro É Indispensável</h2>
+          <div className="ref-why-list">
+            <article className="ref-why-card"><div className="ref-why-icon">♡</div><div><h3>✨ Sabores de Natal em Cada Página</h3><p>Clássicos natalinos e novas ideias para surpreender toda a família e fazer sua ceia brilhar.</p></div></article>
+            <article className="ref-why-card"><div className="ref-why-icon">ϟ</div><div><h3>🍴 Variedade para Todos os Gostos</h3><p>Receitas com carnes, aves, sobremesas, acompanhamentos e bebidas. Diferentes opções para a sua mesa.</p></div></article>
+            <article className="ref-why-card"><div className="ref-why-icon">♧</div><div><h3>💫 Feito com Amor e Tradição</h3><p>Receitas para unir a família e deixar sua ceia inesquecível, com aquele toque especial de Natal.</p></div></article>
+          </div>
         </div>
       </section>
-      <section id="conversas" className="bg-[#fff8ee] px-4 py-14 sm:py-20" aria-labelledby="titulo-conversas">
-        <div className="mx-auto mb-10 max-w-3xl text-center">
+      <section id="conversas" className="ref-chat-section px-4 py-14 sm:py-20" aria-labelledby="titulo-conversas">
+        <div className="mx-auto mb-6 max-w-4xl text-center">
           <span className="mb-3 inline-flex items-center gap-2 rounded-full bg-[#f0e6da] px-4 py-2 text-xs font-black uppercase tracking-[0.16em] text-[#8a3b37]">
             <MessageCircle size={16} /> Conversas ilustrativas sobre o material
           </span>
           <h2 id="titulo-conversas" className="font-display text-3xl font-black leading-tight text-[#4d2226] sm:text-4xl">
-            Um Natal cheio de receitas para compartilhar🎄✨
+            Veja os Prints das Conversas sobre as Receitas:
           </h2>
           <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-[#74685f] sm:text-base">
 
@@ -254,7 +249,7 @@ function Index() {
         </div>
 
         <div
-          className="mx-auto max-w-[530px]"
+          className="ref-chat-carousel mx-auto max-w-[1100px]"
           role="region"
           aria-roledescription="carrossel"
           aria-label="Conversas ilustrativas sobre as receitas de Natal"
@@ -283,7 +278,7 @@ function Index() {
             }}
           >
             <div
-              className="flex items-start transition-transform duration-500 ease-in-out motion-reduce:transition-none"
+              className="ref-chat-track flex items-start transition-transform duration-500 ease-in-out motion-reduce:transition-none"
               style={{ transform: `translateX(-${conversaAtual * 100}%)` }}
             >
               {conversasExemplo.map((conversa, indice) => {
@@ -296,7 +291,7 @@ function Index() {
               <article
                 key={conversa.nome}
                 aria-label={"Simulação de tela de conversa com " + conversa.nome}
-                className="w-full shrink-0 overflow-hidden border border-[#e3dfd8] bg-[#f1eee9] shadow-[0_6px_22px_rgba(35,35,30,0.1)]"
+                className="ref-chat-phone w-full shrink-0 overflow-hidden border border-[#e3dfd8] bg-[#f1eee9] shadow-[0_6px_22px_rgba(35,35,30,0.1)]"
                 style={{ fontFamily: "Arial, Helvetica, sans-serif" }}
               >
                 <BarraStatusConversa clara={ios} hora={statusTime} bateria={battery} />
@@ -452,44 +447,86 @@ function Index() {
 
 
 
-      <section className="holiday-section holiday-tinted" id="bonus">
-        <div className="holiday-shell">
-          <div className="holiday-heading"><span>EXTRAS DA VERSÃO PREMIUM</span><h2>Bônus para deixar tudo <em>mais organizado</em></h2></div>
-          <div className="holiday-three-cols holiday-bonus-grid">
-            <article><div>📋</div><small>BÔNUS 01</small><h3>Guia da Ceia Perfeita</h3><p>Planeje receitas, compras e etapas para preparar sua ceia.</p></article>
-            <article><div>🎀</div><small>BÔNUS 02</small><h3>Guia de Decoração</h3><p>Inspirações para montar uma mesa bonita e acolhedora.</p></article>
-            <article><div>🍽️</div><small>BÔNUS 03</small><h3>Guia de Ceia Econômica</h3><p>Ideias de cardápios para organizar a celebração com planejamento.</p></article>
+
+      <section className="ref-section ref-showcase" aria-labelledby="ref-showcase-title">
+        <div className="ref-shell">
+          <h2 className="ref-title" id="ref-showcase-title">Algumas das Receitas que você irá receber:</h2>
+          <div className="ref-preview-grid">
+            {[
+              {titulo:"Arroz Natalino",sub:"Uma receita cheia de cor e sabor",img:ceiaNatal,tag:"Acompanhamentos"},
+              {titulo:"Bacalhau Especial",sub:"Uma opção deliciosa para celebrar",img:ceiaNatal,tag:"Pratos principais"},
+              {titulo:"Arroz Doce",sub:"Clássico cremoso para a sobremesa",img:docesNatal,tag:"Sobremesas"},
+              {titulo:"Carne com Molho",sub:"Uma ideia especial para sua mesa",img:ceiaNatal,tag:"Pratos principais"}
+            ].map((receita,indice) => (
+              <article className="ref-preview-card" key={receita.titulo}>
+                <div className="ref-preview-photo"><img src={receita.img} alt={receita.titulo} loading="lazy"/><h3>{receita.titulo}</h3></div>
+                <div className="ref-preview-section-name">✦ {receita.tag}</div>
+                <div className="ref-preview-details">
+                  <p><strong>Ingredientes acessíveis</strong>Encontre opções práticas para organizar seu cardápio.</p>
+                  <p><strong>Como preparar</strong>Consulte as instruções da receita no material digital.</p>
+                  <p><strong>Dica especial</strong>Adapte a apresentação para a sua ceia.</p>
+                </div>
+                <div className="ref-preview-footer">✦ Receitas para celebrar ✦</div>
+              </article>
+            ))}
+          </div>
+          <div className="ref-preview-note"><p>...e muito mais! Receitas deliciosas, tradicionais e especiais para o Natal.</p><a href="#ofertas" className="ref-gradient-btn">🎄 QUERO AS RECEITAS</a></div>
+        </div>
+      </section>
+      <section className="ref-section ref-bonus" aria-labelledby="ref-bonus-title">
+        <div className="ref-shell">
+          <h2 id="ref-bonus-title" className="ref-title ref-gradient-text">🎁 Compre Hoje e Receba Estes Bônus Grátis:</h2>
+          <div className="ref-bonus-grid">
+            <article className="ref-bonus-card">
+              <img className="ref-bonus-image" src={capaNatal} alt="Prévia do guia da ceia" loading="lazy" />
+              <h3>BÔNUS 1: Guia da Ceia Perfeita — Lista e Passo a Passo</h3><p>Organize sua ceia do início ao fim, com listas, horários e etapas para preparar os pratos.</p><del>R$ 19,90</del><span className="ref-free-label">GRÁTIS</span>
+            </article>
+            <article className="ref-bonus-card">
+              <img className="ref-bonus-image" src={ceiaNatal} alt="Imagem de mesa natalina" loading="lazy"/>
+              <h3>BÔNUS 2: Guia de Decoração e Montagem da Mesa</h3><p>Aprenda a criar uma mesa natalina bonita e acolhedora com ideias simples.</p><del>R$ 24,90</del><span className="ref-free-label">GRÁTIS</span>
+            </article>
+            <article className="ref-bonus-card">
+              <img className="ref-bonus-image" src={docesNatal} alt="Inspiração de receita natalina" loading="lazy"/>
+              <h3>BÔNUS 3: Mini Livro da Ceia Econômica</h3><p>Monte opções de cardápios deliciosos e acessíveis, planejando os gastos.</p><del>R$ 29,90</del><span className="ref-free-label">GRÁTIS</span>
+            </article>
+          </div>
+          <p className="ref-bonus-total"><del>R$ 74,70</del> GRÁTIS HOJE <small>• Inclusos na edição Premium</small></p>
+        </div>
+      </section>
+      <section className="ref-section ref-offers" id="ofertas" aria-labelledby="ref-offers-title">
+        <div className="ref-shell">
+          <h2 id="ref-offers-title" className="ref-title ref-gradient-text">🎄 Escolha Sua Oferta Especial de Natal</h2>
+          <div className="ref-offers-grid">
+            <article className="ref-offer">
+              <span className="ref-offer-label">✦ OFERTA BÁSICA</span><h3>200 Receitas de Natal</h3>
+              <ul>{itensBasico.map(item=><li key={item}>✓ {item}</li>)}</ul>
+              <div className="ref-offer-pricing"><span><s>R$ 27,99</s> <b>OFERTA</b></span><strong>R$ 14,99</strong><small>Pagamento único</small></div>
+              <a href={CHECKOUT_BASICO} className="ref-gradient-btn">COMPRAR AGORA</a><p className="ref-secure">🔒 Compra segura · Garantia de 7 dias</p>
+            </article>
+            <article className="ref-offer ref-offer-premium">
+              <span className="ref-popular">⭐ MAIS POPULAR</span><span className="ref-offer-label">✦ EDIÇÃO PREMIUM</span><h3>200 Receitas de Natal Edição <b>PREMIUM</b></h3>
+              <ul>{itensPremium.map(item=><li key={item}>✓ {item}</li>)}</ul>
+              <div className="ref-premium-bonus"><h4>🎁 BÔNUS EXCLUSIVOS GRÁTIS</h4><p>✓ Guia da Ceia Perfeita</p><p>✓ Guia de Decoração</p><p>✓ Mini Livro da Ceia Econômica</p><p>✓ Versão Imprimível</p></div>
+              <div className="ref-offer-pricing"><span><s>R$ 40,00</s> <b>OFERTA</b></span><strong>R$ 27,99</strong><small>Pagamento único</small></div>
+              <a href={CHECKOUT_PREMIUM} className="ref-gradient-btn">COMPRAR AGORA</a><p className="ref-secure">🔒 Compra segura · Garantia de 7 dias</p>
+            </article>
           </div>
         </div>
       </section>
-      <section className="holiday-section holiday-shell" id="ofertas">
-        <div className="holiday-heading"><span>ESCOLHA A MELHOR OPÇÃO</span><h2>Seu Natal especial começa <em>aqui</em></h2><p>Escolha o pacote de receitas que combina com você.</p></div>
-        <div className="holiday-offers">
-          <article className="holiday-offer">
-            <div className="holiday-offer-heading"><small>EDIÇÃO ESSENCIAL</small><h3>200 Receitas de Natal</h3><p>Para preparar uma ceia cheia de sabor.</p></div>
-            <ul>{itensBasico.map((item)=><li key={item}><span>✓</span>{item}</li>)}</ul>
-            <div className="holiday-price"><small>De <s>R$ 27,99</s> por</small><strong>R$ 14,99</strong><span>Pagamento único</span></div>
-            <a href={CHECKOUT_BASICO} className="holiday-action">ESCOLHER ESSENCIAL <ArrowRight size={18}/></a>
-          </article>
-          <article className="holiday-offer holiday-featured">
-            <div className="holiday-featured-label">⭐ MAIS CONTEÚDO</div>
-            <div className="holiday-offer-heading"><small>EDIÇÃO PREMIUM</small><h3>200 Receitas + Bônus</h3><p>Para quem quer receitas e materiais extras.</p></div>
-            <ul>{itensPremium.map((item)=><li key={item}><span>✓</span>{item}</li>)}<li><span>✓</span>Três guias extras para planejar a ceia</li></ul>
-            <div className="holiday-price"><small>De <s>R$ 40,00</s> por</small><strong>R$ 27,99</strong><span>Pagamento único</span></div>
-            <a href={CHECKOUT_PREMIUM} className="holiday-action">ESCOLHER PREMIUM <ArrowRight size={18}/></a>
-          </article>
+      <section className="ref-section ref-social" aria-labelledby="ref-social-title"><div className="ref-shell">
+        <h2 className="ref-title" id="ref-social-title">Um Natal com mais sabor e praticidade</h2>
+        <div className="ref-social-card"><p>🎄 Com as receitas reunidas em um único material, fica mais fácil escolher o cardápio, organizar as compras e preparar sua ceia com carinho.</p><span>200 Receitas de Natal · Material digital</span></div>
+      </div></section>
+      <section className="ref-section ref-faq" aria-labelledby="ref-faq-title"><div className="ref-shell">
+        <h2 className="ref-title ref-red" id="ref-faq-title">PERGUNTAS FREQUENTES (FAQ)</h2>
+        <div className="ref-faq-list">
+          <details><summary>🎄 São realmente 200 receitas diferentes de Natal?</summary><p>O e-book é anunciado com 200 receitas natalinas, incluindo opções doces e salgadas.</p></details>
+          <details><summary>🎁 Como vou receber as 200 receitas?</summary><p>Em formato digital. Confira o procedimento exato de entrega indicado pela plataforma de pagamento.</p></details>
+          <details><summary>❗ Não sou muito boa cozinhando... isso é para mim?</summary><p>Sim. O conteúdo inclui opções com ingredientes acessíveis e instruções práticas para iniciantes.</p></details>
+          <details><summary>📱 Posso acessar do meu celular?</summary><p>Sim, o material digital pode ser consultado em celular, tablet e computador.</p></details>
+          <details><summary>✅ E se eu não gostar? Tem reembolso?</summary><p>Confira as condições de garantia e reembolso de 7 dias disponíveis na plataforma de pagamento.</p></details>
         </div>
-        <p className="holiday-offer-caption">🔒 Produto digital. Consulte o acesso e as condições de garantia na plataforma de compra.</p>
-      </section>
-      <section className="holiday-guarantee-bg"><div className="holiday-shell holiday-guarantee"><div className="holiday-guarantee-stamp">7 <small>DIAS</small></div><div><span>MAIS TRANQUILIDADE PARA SUA COMPRA</span><h2>Garantia de 7 dias</h2><p>Confira as condições de garantia na plataforma de pagamento antes de finalizar o pedido.</p></div><a href="#ofertas" className="holiday-action holiday-light">VER OFERTAS <ArrowRight size={18}/></a></div></section>
-      <section className="holiday-section holiday-shell holiday-faq">
-        <div className="holiday-heading"><span>AINDA TEM DÚVIDAS?</span><h2>Perguntas <em>frequentes</em></h2></div>
-        <details><summary>O material é físico ou digital?</summary><p>É um material digital, para acessar pelo celular, tablet ou computador.</p></details>
-        <details><summary>As receitas são para iniciantes?</summary><p>O material inclui receitas com orientações simples para quem está começando.</p></details>
-        <details><summary>O que vem na versão Premium?</summary><p>Além das receitas, inclui os guias extras de ceia, decoração e planejamento econômico.</p></details>
-        <details><summary>Como recebo o material após a compra?</summary><p>O envio é digital, seguindo as instruções informadas na plataforma de pagamento.</p></details>
-        <div className="holiday-center"><a href="#ofertas" className="holiday-action">QUERO ESCOLHER MINHA VERSÃO <ArrowRight size={18}/></a></div>
-      </section>
+      </div></section>
       <footer className="natal-footer">
         <p>© 2026 200 Receitas de Natal. Todos os direitos reservados.</p>
         <p>Este site não é afiliado ao Facebook ou a qualquer entidade do Facebook.</p>
