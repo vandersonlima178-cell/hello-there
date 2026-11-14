@@ -175,24 +175,36 @@ function Index() {
   const [carrosselPausado, setCarrosselPausado] = useState(false);
   const [interagindoComCarrossel, setInteragindoComCarrossel] = useState(false);
   const inicioToque = useRef<number | null>(null);
+  const [desktopChat, setDesktopChat] = useState(false);
+
+  useEffect(() => {
+    const media = window.matchMedia("(min-width: 850px)");
+    const update = () => setDesktopChat(media.matches);
+    update();
+    media.addEventListener("change", update);
+    return () => media.removeEventListener("change", update);
+  }, []);
 
   useEffect(() => {
     if (carrosselPausado || interagindoComCarrossel) return;
     const intervalo = window.setInterval(() => {
-      setConversaAtual((atual) => (atual + 1) % conversasExemplo.length);
+      setConversaAtual((atual) => (atual + 1) % (desktopChat ? 2 : conversasExemplo.length));
     }, 2000);
     return () => window.clearInterval(intervalo);
-  }, [carrosselPausado, interagindoComCarrossel]);
+  }, [carrosselPausado, interagindoComCarrossel, desktopChat]);
 
   function avancarConversa(passo: number) {
-    setConversaAtual((atual) => (atual + passo + conversasExemplo.length) % conversasExemplo.length);
+    setConversaAtual((atual) => {
+      const total = desktopChat ? 2 : conversasExemplo.length;
+      return (atual + passo + total) % total;
+    });
   }
 
   return (
     <main className="natal-site ref-site">
 
 
-      <div className="ref-banner">⌛ Oferta especial disponível por tempo limitado</div>
+      <div className="ref-banner">🎄 Especial de Natal — Receitas para uma ceia inesquecível</div>
       <header className="ref-hero">
         <div className="ref-hero-inner">
           <h1 className="ref-main-title">🎅 <span className="ref-gradient-text">200 Receitas de Natal — A Grande Enciclopédia da Ceia Perfeita</span></h1>
@@ -279,7 +291,7 @@ function Index() {
           >
             <div
               className="ref-chat-track flex items-start transition-transform duration-500 ease-in-out motion-reduce:transition-none"
-              style={{ transform: `translateX(-${conversaAtual * 100}%)` }}
+              style={{ transform: `translateX(calc(-${(desktopChat ? Math.min(conversaAtual, 1) * 100 / 3 : conversaAtual * 100)}% - ${desktopChat ? Math.min(conversaAtual, 1) * 14 / 3 : conversaAtual * 14}px))` }}
             >
               {conversasExemplo.map((conversa, indice) => {
             const ios = indice % 2 === 0;
@@ -479,18 +491,18 @@ function Index() {
           <div className="ref-bonus-grid">
             <article className="ref-bonus-card">
               <img className="ref-bonus-image" src={capaNatal} alt="Prévia do guia da ceia" loading="lazy" />
-              <h3>BÔNUS 1: Guia da Ceia Perfeita — Lista e Passo a Passo</h3><p>Organize sua ceia do início ao fim, com listas, horários e etapas para preparar os pratos.</p><del>R$ 19,90</del><span className="ref-free-label">GRÁTIS</span>
+              <h3>BÔNUS 1: Guia da Ceia Perfeita — Lista e Passo a Passo</h3><p>Organize sua ceia do início ao fim, com listas, horários e etapas para preparar os pratos.</p><span className="ref-free-label">INCLUSO NO PREMIUM</span>
             </article>
             <article className="ref-bonus-card">
               <img className="ref-bonus-image" src={ceiaNatal} alt="Imagem de mesa natalina" loading="lazy"/>
-              <h3>BÔNUS 2: Guia de Decoração e Montagem da Mesa</h3><p>Aprenda a criar uma mesa natalina bonita e acolhedora com ideias simples.</p><del>R$ 24,90</del><span className="ref-free-label">GRÁTIS</span>
+              <h3>BÔNUS 2: Guia de Decoração e Montagem da Mesa</h3><p>Aprenda a criar uma mesa natalina bonita e acolhedora com ideias simples.</p><span className="ref-free-label">INCLUSO NO PREMIUM</span>
             </article>
             <article className="ref-bonus-card">
               <img className="ref-bonus-image" src={docesNatal} alt="Inspiração de receita natalina" loading="lazy"/>
-              <h3>BÔNUS 3: Mini Livro da Ceia Econômica</h3><p>Monte opções de cardápios deliciosos e acessíveis, planejando os gastos.</p><del>R$ 29,90</del><span className="ref-free-label">GRÁTIS</span>
+              <h3>BÔNUS 3: Mini Livro da Ceia Econômica</h3><p>Monte opções de cardápios deliciosos e acessíveis, planejando os gastos.</p><span className="ref-free-label">INCLUSO NO PREMIUM</span>
             </article>
           </div>
-          <p className="ref-bonus-total"><del>R$ 74,70</del> GRÁTIS HOJE <small>• Inclusos na edição Premium</small></p>
+          <p className="ref-bonus-total">BÔNUS SEM CUSTO EXTRA <small>• Inclusos na edição Premium</small></p>
         </div>
       </section>
       <section className="ref-section ref-offers" id="ofertas" aria-labelledby="ref-offers-title">
