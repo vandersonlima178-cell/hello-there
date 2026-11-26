@@ -21,8 +21,35 @@ import {
   Phone,
 } from "lucide-react";
 
-const CHECKOUT_BASICO = "#ofertas";
-const CHECKOUT_PREMIUM = "#ofertas";
+// Defina os links reais em VITE_CHECKOUT_BASICO_URL e VITE_CHECKOUT_PREMIUM_URL.
+// Sem checkout configurado, os botões continuam levando à seção de ofertas.
+const CHECKOUT_BASICO = import.meta.env.VITE_CHECKOUT_BASICO_URL?.trim() || "#ofertas";
+const CHECKOUT_PREMIUM = import.meta.env.VITE_CHECKOUT_PREMIUM_URL?.trim() || "#ofertas";
+
+type MetaPixel = (acao: "track", evento: string, parametros?: Record<string, string | number>) => void;
+
+function rastrearMeta(evento: "ViewContent" | "InitiateCheckout", parametros: Record<string, string | number>) {
+  if (typeof window === "undefined") return;
+  const fbq = (window as Window & { fbq?: MetaPixel }).fbq;
+  if (typeof fbq === "function") fbq("track", evento, parametros);
+}
+
+function iniciarCheckoutSeReal(url: string, valor: number, nome: string) {
+  if (typeof window === "undefined") return;
+  // NUNCA tratar cliques em #ofertas ou links internos como início de checkout ou compra.
+  try {
+    const destino = new URL(url, window.location.href);
+    if (!["https:", "http:"].includes(destino.protocol) || destino.origin === window.location.origin) return;
+    rastrearMeta("InitiateCheckout", {
+      currency: "BRL",
+      value: valor,
+      content_name: nome,
+      content_type: "product",
+    });
+  } catch {
+    // URL ausente ou inválida: nenhum evento de checkout é disparado.
+  }
+}
 
 // As conversas e os controles de carrossel abaixo foram preservados do projeto anterior.
 const conversasExemplo = [
@@ -175,6 +202,14 @@ function Index() {
   const [carrosselPausado, setCarrosselPausado] = useState(false);
   const [interagindoComCarrossel, setInteragindoComCarrossel] = useState(false);
   const inicioToque = useRef<number | null>(null);
+  const rastreouVisualizacao = useRef(false);
+
+  useEffect(() => {
+    if (rastreouVisualizacao.current) return;
+    rastreouVisualizacao.current = true;
+    rastrearMeta("ViewContent", { content_name: "200 Receitas de Natal", content_type: "product", currency: "BRL" });
+  }, []);
+
   const [desktopChat, setDesktopChat] = useState(false);
 
   useEffect(() => {
@@ -513,14 +548,14 @@ function Index() {
               <span className="ref-offer-label">✦ OFERTA BÁSICA</span><h3>200 Receitas de Natal</h3>
               <ul>{itensBasico.map(item=><li key={item}>✓ {item}</li>)}</ul>
               <div className="ref-offer-pricing"><span><s>R$ 27,99</s> <b>OFERTA</b></span><strong>R$ 14,99</strong><small>Pagamento único</small></div>
-              <a href={CHECKOUT_BASICO} className="ref-gradient-btn">COMPRAR AGORA</a><p className="ref-secure">🔒 Compra segura · Garantia de 7 dias</p>
+              <a href={CHECKOUT_BASICO} onClick={() => iniciarCheckoutSeReal(CHECKOUT_BASICO, 14.99, "200 Receitas de Natal - Básico")} className="ref-gradient-btn">COMPRAR AGORA</a><p className="ref-secure">🔒 Compra segura · Garantia de 7 dias</p>
             </article>
             <article className="ref-offer ref-offer-premium">
               <span className="ref-popular">⭐ MAIS POPULAR</span><span className="ref-offer-label">✦ EDIÇÃO PREMIUM</span><h3>200 Receitas de Natal Edição <b>PREMIUM</b></h3>
               <ul>{itensPremium.map(item=><li key={item}>✓ {item}</li>)}</ul>
               <div className="ref-premium-bonus"><h4>🎁 BÔNUS EXCLUSIVOS GRÁTIS</h4><p>✓ Guia da Ceia Perfeita</p><p>✓ Guia de Decoração</p><p>✓ Mini Livro da Ceia Econômica</p><p>✓ Versão Imprimível</p></div>
               <div className="ref-offer-pricing"><span><s>R$ 40,00</s> <b>OFERTA</b></span><strong>R$ 27,99</strong><small>Pagamento único</small></div>
-              <a href={CHECKOUT_PREMIUM} className="ref-gradient-btn">COMPRAR AGORA</a><p className="ref-secure">🔒 Compra segura · Garantia de 7 dias</p>
+              <a href={CHECKOUT_PREMIUM} onClick={() => iniciarCheckoutSeReal(CHECKOUT_PREMIUM, 27.99, "200 Receitas de Natal - Premium")} className="ref-gradient-btn">COMPRAR AGORA</a><p className="ref-secure">🔒 Compra segura · Garantia de 7 dias</p>
             </article>
           </div>
         </div>
