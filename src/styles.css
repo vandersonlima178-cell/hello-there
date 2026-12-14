@@ -700,7 +700,7 @@
 .ref-site .ref-faq details p{padding:0 20px 16px;margin:0;color:#535e56;font-size:13px;line-height:1.65}
 .ref-site .natal-footer{background:linear-gradient(180deg,#125b22,#0d431a);margin-top:0;padding:33px 18px;color:#fff;text-align:center}
 .ref-site .natal-footer p{font-size:12px;line-height:1.6}
-@media (min-width:850px){.ref-site #conversas .ref-chat-phone{width:calc((100% - 28px)/3)!important;flex-basis:calc((100% - 28px)/3)!important}}
+
 @media (max-width:850px){.ref-site .ref-preview-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ref-site .ref-bonus-grid{gap:12px}.ref-site .ref-bonus-card{padding:16px 9px}.ref-site .ref-bonus-image{width:116px;height:85px}}
 @media (max-width:640px){
  .ref-site .ref-banner{font-size:11px;min-height:35px}
@@ -737,3 +737,15 @@
  .ref-site .ref-chat-carousel{max-width:530px!important}
 }
 @media(prefers-reduced-motion:reduce){.ref-site .ref-gradient-btn{transition:none}}
+
+/* Customer testimonials use the shared semantic palette. */
+.testimonials-nav { display:flex; justify-content:center; padding:8px 16px; background:var(--card); border-bottom:1px solid var(--border); }
+.testimonials-nav a { color:var(--primary); font-weight:900; }
+.testimonials-section { scroll-margin-top:58px; }
+.ref-site #conversas.testimonials-section { background:var(--card)!important; }
+.ref-site #conversas #titulo-conversas { font-size:32px; background:none; color:var(--primary); letter-spacing:0; }
+.ref-site #conversas .ref-chat-phone { width:100%; border-radius:8px; }
+.testimonials-carousel { touch-action:pan-y; }
+.testimonials-carousel img { max-width:100%; }
+@media(max-width:640px) { .ref-site #conversas #titulo-conversas { font-size:26px; } }
+@media(prefers-reduced-motion:reduce) { .testimonials-carousel * { scroll-behavior:auto; } }
