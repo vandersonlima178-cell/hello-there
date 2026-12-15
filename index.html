@@ -246,6 +246,36 @@ footer p{max-width:640px;margin:8px auto 0}
 .lightbox .close{position:absolute;top:16px;right:16px;width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:var(--navy);font-size:1.3rem;font-weight:900;cursor:pointer}
 .lightbox .cap{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:#dbe4f3;font-weight:700;padding:0 20px}
 
+/* Comparativo + Como você recebe (reforço final v2) */
+.compare{max-width:760px;margin:38px auto 0;background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:var(--shadow)}
+.compare table{width:100%;border-collapse:collapse;font-size:.95rem}
+.compare th,.compare td{padding:15px 14px;text-align:center;border-bottom:1px solid var(--line);vertical-align:middle}
+.compare th{font-family:"Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.02em;color:var(--navy);font-size:1.12rem;line-height:1.15}
+.compare th small{display:block;font-family:"Archivo",sans-serif;text-transform:none;letter-spacing:0;font-size:.76rem;color:var(--muted);font-weight:700;margin-top:2px}
+.compare td:first-child,.compare th:first-child{text-align:left;font-weight:700;color:var(--navy);width:38%}
+.compare .combo-col{background:var(--amber-bg)}
+.compare th.combo-col{color:var(--orange-d)}
+.compare tr:last-child td{border-bottom:0}
+.compare .yes{color:var(--green);font-weight:900}
+.compare .no{color:#b6c2d2;font-weight:800}
+.compare .price-cell{font-family:"Barlow Condensed",sans-serif;font-size:1.5rem;font-weight:800;color:var(--navy)}
+.compare .price-cell.combo{color:var(--orange-d)}
+.compare-note{text-align:center;color:var(--muted);font-weight:700;margin-top:18px}
+.compare-note b{color:var(--orange-d)}
+.receive{display:grid;gap:16px;margin-top:38px}
+.receive .rcard{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:0 6px 18px rgba(20,33,61,.05)}
+.receive .rnum{width:48px;height:48px;border-radius:50%;background:var(--orange);color:#fff;font-family:"Barlow Condensed",sans-serif;font-size:1.5rem;font-weight:800;display:grid;place-items:center;margin-bottom:14px;box-shadow:0 8px 18px rgba(234,88,12,.35)}
+.receive h3{font-size:1.45rem;font-weight:700;margin-bottom:6px}
+.receive p{color:var(--muted);font-size:.97rem}
+.guarantee .gpoints{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;margin-top:16px;font-weight:800;color:var(--green);font-size:.9rem}
+.final .cta-duo{display:grid;gap:14px;max-width:480px;margin:0 auto}
+.final .cta-duo .cta.alt{background:#fff;color:var(--navy);box-shadow:0 12px 26px rgba(0,0,0,.3)}
+.final .cta-duo .cta small{display:block;font-size:.8rem;font-weight:700;opacity:.85;letter-spacing:.02em}
+@media (min-width:720px){
+  .receive{grid-template-columns:repeat(3,1fr)}
+  .compare th,.compare td{padding:17px 20px}
+}
+
 /* Reveal: conteúdo sempre visível; animação só de entrada no hero */
 @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 .hero .grid>div{animation:rise .7s ease both}
@@ -640,13 +670,92 @@ footer p{max-width:640px;margin:8px auto 0}
   </div>
 </section>
 
+<!-- 8b. COMPARATIVO (reforço final v2) -->
+<section style="background:#fff;border-block:1px solid var(--line)">
+  <div class="wrap center">
+    <span class="eyebrow">Compare os pacotes</span>
+    <h2>Pacote 100 ou Combo 300?</h2>
+    <p class="lead">Os dois têm pagamento único e acesso vitalício. A diferença é a quantidade de projetos, os tamanhos e a planilha de custos.</p>
+  </div>
+  <div class="wrap">
+    <div class="compare reveal">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">O que vem</th>
+            <th scope="col">Pacote 100<small>Essencial</small></th>
+            <th scope="col" class="combo-col">Combo 300<small>Completo ★</small></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Quantidade de projetos</td>
+            <td>100 projetos</td>
+            <td class="combo-col"><b>300 projetos</b></td>
+          </tr>
+          <tr>
+            <td>Tamanhos de cada modelo</td>
+            <td>Padrão</td>
+            <td class="combo-col"><b>Compacto, Padrão e Amplo</b></td>
+          </tr>
+          <tr>
+            <td>Fichas em imagem + PDF + catálogo</td>
+            <td><span class="yes">✓ Sim</span></td>
+            <td class="combo-col"><span class="yes">✓ Sim</span></td>
+          </tr>
+          <tr>
+            <td>Planilha de custos e preço de venda</td>
+            <td><span class="no">— Não</span></td>
+            <td class="combo-col"><span class="yes">✓ Incluída</span></td>
+          </tr>
+          <tr>
+            <td>Preço (pagamento único)</td>
+            <td class="price-cell">R$ 14,90</td>
+            <td class="combo-col price-cell combo">R$ 24,90</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="compare-note">No Combo são <b>3x mais projetos por apenas R$ 10 a mais</b> — menos de 9 centavos por projeto.</p>
+  </div>
+</section>
+
+<!-- 8c. COMO VOCÊ RECEBE (reforço final v2) -->
+<section>
+  <div class="wrap center">
+    <span class="eyebrow">Entrega digital</span>
+    <h2>Como você recebe</h2>
+    <p class="lead">Sem frete e sem espera: o material é digital e chega direto no seu e-mail.</p>
+  </div>
+  <div class="wrap">
+    <div class="receive reveal">
+      <div class="rcard">
+        <div class="rnum">1</div>
+        <h3>Pagamento confirmado</h3>
+        <p>Você escolhe o pacote e conclui o pagamento único na página de checkout.</p>
+      </div>
+      <div class="rcard">
+        <div class="rnum">2</div>
+        <h3>Acesso imediato ao material</h3>
+        <p>Assim que o pagamento é confirmado, o acesso às fichas, ao PDF e ao catálogo chega no seu e-mail.</p>
+      </div>
+      <div class="rcard">
+        <div class="rnum">3</div>
+        <h3>Baixe e monte o primeiro projeto</h3>
+        <p>Salve no celular ou computador, imprima a ficha se quiser e comece a cortar e soldar.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- 9. GARANTIA -->
 <section>
   <div class="wrap">
     <div class="guarantee reveal">
       <div class="seal"><span><b>7</b>DIAS</span></div>
       <h2>7 dias de garantia incondicional</h2>
-      <p>Baixe o material, abra as fichas e confira com calma. Se por qualquer motivo você achar que não é para você, basta pedir o reembolso dentro de 7 dias: <b>devolvemos 100% do valor, sem perguntas</b>.</p>
+      <p>Baixe o material, abra as fichas e confira com calma. Se por qualquer motivo você achar que não é para você, basta pedir o reembolso dentro de 7 dias: <b>devolvemos 100% do valor, sem perguntas</b>. O risco é todo nosso — você só fica com o material se ele fizer sentido para a sua oficina.</p>
+      <div class="gpoints"><span>✓ Reembolso integral</span><span>✓ Sem perguntas</span><span>✓ Até 7 dias após a compra</span></div>
     </div>
   </div>
 </section>
@@ -693,10 +802,10 @@ footer p{max-width:640px;margin:8px auto 0}
     <span class="eyebrow">Metalúrgica Prática — 300 Projetos</span>
     <h2 style="margin-top:14px">Pare de perder metalon<br>com <span class="hl">medida errada</span></h2>
     <p>300 projetos com plano de corte calculado, planta, materiais e passo a passo — prontos para você escolher, cortar e soldar hoje mesmo.</p>
-    <div class="cta-wrap">
-      <a class="cta" href="#oferta">QUERO ACESSO AGORA
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-6-6 6 6-6 6" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-      <p class="micro">A partir de <b style="color:#fff">R$ 14,90</b> • Pagamento único • Acesso imediato • 7 dias de garantia</p>
+    <div class="cta-duo">
+      <a class="cta" href="#checkout"><span>QUERO O COMBO 300<small>300 projetos + planilha de custos • R$ 24,90</small></span></a>
+      <a class="cta alt" href="#checkout"><span>QUERO O PACOTE 100<small>100 projetos essenciais • R$ 14,90</small></span></a>
+      <p class="micro">Pagamento único • Acesso imediato • 7 dias de garantia incondicional</p>
     </div>
   </div>
 </section>
