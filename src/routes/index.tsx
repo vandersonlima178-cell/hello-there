@@ -29,7 +29,7 @@ import {
 // ============================================================
 const CHECKOUT_BASICO =
   "https://seguroamplopay.com/checkout/cmxpb6yyd0fn001okeg57sp9l?offer=8IUPNB1";
-const CHECKOUT_PREMIUM = "#";
+const CHECKOUT_PREMIUM = "https://pay.cakto.com.br/3emtsih_1497620";
 
 type MetaPixel = (
   acao: "track",
