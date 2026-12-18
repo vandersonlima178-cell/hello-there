@@ -110,7 +110,7 @@ function RootShell({ children }: { children: ReactNode }) {
     <html lang="pt-BR">
       <head>
         <HeadContent />
-        {/* Meta Pixel Code — ID: 1069462562778542 */}
+        {/* Meta Pixel Code — ID: 1842237913563111 */}
         <script
           dangerouslySetInnerHTML={{
             __html: `!function(f,b,e,v,n,t,s)
@@ -121,7 +121,7 @@ n.queue=[];t=b.createElement(e);t.async=!0;
 t.src=v;s=b.getElementsByTagName(e)[0];
 s.parentNode.insertBefore(t,s)}(window, document,'script',
 'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '1069462562778542');
+fbq('init', '1842237913563111');
 fbq('track', 'PageView');`,
           }}
         />
@@ -130,7 +130,7 @@ fbq('track', 'PageView');`,
             height={1}
             width={1}
             style={{ display: "none" }}
-            src="https://www.facebook.com/tr?id=1069462562778542&ev=PageView&noscript=1"
+            src="https://www.facebook.com/tr?id=1842237913563111&ev=PageView&noscript=1"
             alt=""
           />
         </noscript>
