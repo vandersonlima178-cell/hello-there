@@ -28,7 +28,7 @@ import {
 // Enquanto estiver "#", os botões levam à seção de planos.
 // ============================================================
 const CHECKOUT_BASICO =
-  "https://seguroamplopay.com/checkout/cmxpb6yyd0fn001okeg57sp9l?offer=8IUPNB1";
+  "https://pay.cakto.com.br/3f67giv_1497513";
 const CHECKOUT_PREMIUM = "https://pay.cakto.com.br/3emtsih_1497620";
 
 type MetaPixel = (
