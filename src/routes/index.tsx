@@ -299,13 +299,13 @@ function PaginaDeVendas() {
             <img
               src={capaVolume1}
               alt="Capa do Atlas Visual Volume 1 — 200 fichas"
-              className="w-[46%] -rotate-3 rounded-lg shadow-2xl"
+              className="w-[47%] -rotate-3 rounded-2xl shadow-2xl ring-1 ring-white/30"
               loading="eager"
             />
             <img
               src={capaVolume2}
               alt="Capa do Atlas Visual Volume 2 — 400 fichas"
-              className="w-[52%] rotate-2 rounded-lg shadow-2xl"
+              className="w-[53%] rotate-2 rounded-2xl shadow-2xl ring-1 ring-white/30"
               loading="eager"
             />
           </div>
@@ -435,7 +435,7 @@ function PaginaDeVendas() {
               <img
                 src={capaVolume1}
                 alt="Capa do Volume 1"
-                className="mx-auto mt-5 w-36 rounded-lg shadow"
+                className="mx-auto mt-5 w-48 max-w-full rounded-2xl shadow-lg"
                 loading="lazy"
               />
               <ul className="mt-5 grid flex-1 gap-2 text-sm font-medium">
@@ -483,7 +483,7 @@ function PaginaDeVendas() {
               <img
                 src={capaVolume2}
                 alt="Capa do Volume 2"
-                className="mx-auto mt-5 w-36 rounded-lg shadow"
+                className="mx-auto mt-5 w-48 max-w-full rounded-2xl shadow-lg"
                 loading="lazy"
               />
               <ul className="mt-5 grid flex-1 gap-2 text-sm font-medium text-[#E6EDF8]">
