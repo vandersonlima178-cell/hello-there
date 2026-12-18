@@ -27,7 +27,8 @@ import {
 // Premium = Volume 2 (400 fichas) — R$ 39,99
 // Enquanto estiver "#", os botões levam à seção de planos.
 // ============================================================
-const CHECKOUT_BASICO = "#";
+const CHECKOUT_BASICO =
+  "https://seguroamplopay.com/checkout/cmxpb6yyd0fn001okeg57sp9l?offer=8IUPNB1";
 const CHECKOUT_PREMIUM = "#";
 
 type MetaPixel = (
